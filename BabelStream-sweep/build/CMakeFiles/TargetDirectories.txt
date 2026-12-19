@@ -1,0 +1,7 @@
+/home/vault/ihpc/ihpc040h/GROMACS/BabelStream/build/CMakeFiles/cuda-stream.dir
+/home/vault/ihpc/ihpc040h/GROMACS/BabelStream/build/CMakeFiles/edit_cache.dir
+/home/vault/ihpc/ihpc040h/GROMACS/BabelStream/build/CMakeFiles/rebuild_cache.dir
+/home/vault/ihpc/ihpc040h/GROMACS/BabelStream/build/CMakeFiles/list_install_components.dir
+/home/vault/ihpc/ihpc040h/GROMACS/BabelStream/build/CMakeFiles/install.dir
+/home/vault/ihpc/ihpc040h/GROMACS/BabelStream/build/CMakeFiles/install/local.dir
+/home/vault/ihpc/ihpc040h/GROMACS/BabelStream/build/CMakeFiles/install/strip.dir

@@ -1,0 +1,3 @@
+Approximate value of pi: 3.14159265358978
+Execution time (ms): 253071.828125
+Execution time (s): 253.071828125

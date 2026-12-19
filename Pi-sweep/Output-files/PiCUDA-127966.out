@@ -1,0 +1,6 @@
+Setting GPU clocks to MEM=405, GRAPHICS=2085
+Specified clock combination "(MEM 405, SM 2085)" is not supported for GPU 00000000:21:00.0. Run 'nvidia-smi -q -d SUPPORTED_CLOCKS' to see list of supported clock combinations
+Treating as warning and moving on.
+Specified clock combination "(MEM 405, SM 2085)" is not supported for GPU 00000000:E1:00.0. Run 'nvidia-smi -q -d SUPPORTED_CLOCKS' to see list of supported clock combinations
+Treating as warning and moving on.
+All done.

@@ -1,0 +1,4 @@
+Setting GPU clocks to MEM=9001, GRAPHICS=330
+Applications clocks set to "(MEM 9001, SM 330)" for GPU 00000000:21:00.0
+Applications clocks set to "(MEM 9001, SM 330)" for GPU 00000000:E1:00.0
+All done.

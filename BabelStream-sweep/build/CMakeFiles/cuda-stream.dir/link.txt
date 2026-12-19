@@ -1,0 +1,1 @@
+/usr/bin/c++  -DNDEBUG "CMakeFiles/cuda-stream.dir/src/cuda/CUDAStream.cu.o" "CMakeFiles/cuda-stream.dir/src/main.cpp.o" -o cuda-stream   -L/usr/local/cuda/targets/x86_64-linux/lib/stubs  -L/usr/local/cuda/targets/x86_64-linux/lib  -lcudadevrt -lcudart_static -lrt -lpthread -ldl 

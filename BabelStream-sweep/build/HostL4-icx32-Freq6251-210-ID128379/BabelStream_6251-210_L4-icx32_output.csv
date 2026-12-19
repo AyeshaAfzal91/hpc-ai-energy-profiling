@@ -1,0 +1,13 @@
+Using CUDA device NVIDIA L4
+Driver: 13000
+Memory: DEFAULT
+Reduction kernel config: 232 groups of (fixed) size 1024
+phase,n_elements,sizeof,max_mbytes_per_sec,runtime
+Init,150994944,8,9501.8,0.381389
+Read,150994944,8,184504,0.0196412
+function,num_times,n_elements,sizeof,max_mbytes_per_sec,min_runtime,max_runtime,avg_runtime
+Copy,10000,150994944,8,243115,0.00993736,0.00996626,0.00994468
+Mul,10000,150994944,8,174152,0.0138725,0.0139063,0.0138864
+Add,10000,150994944,8,233253,0.0155362,0.0155717,0.0155481
+Triad,10000,150994944,8,232229,0.0156047,0.0156414,0.0156175
+Dot,10000,150994944,8,247996,0.00974179,0.00986345,0.00979104
