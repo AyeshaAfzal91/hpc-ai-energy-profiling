@@ -1,0 +1,15 @@
+2 sockets, 8 NUMA-nodes; TransparentHugePages madvise; NumaBalancing on; PerfCounterAccess not allowed
+yes: standard output: Broken pipe
+>>> 23:02:27 setting=default benchmark=PI_large_test variant=graph0 gpu_id=0
+Traceback (most recent call last):
+  File "/home/hpc/ihpc/ihpc161h/Markus-BA-Thesis/gpu-campaign-min/amd_telemetry.py", line 8, in <module>
+    A.amdsmi_init(); h = A.amdsmi_get_processor_handles()[int(sys.argv[1])]
+    ^^^^^^^^^^^^^^^
+  File "/home/hpc/ihpc/ihpc161h/Markus-BA-Thesis/gpu-campaign-min/testcluster_venv/lib/python3.12/site-packages/amdsmi/amdsmi_interface.py", line 2459, in amdsmi_init
+    _check_res(amdsmi_wrapper.amdsmi_init(flag))
+  File "/home/hpc/ihpc/ihpc161h/Markus-BA-Thesis/gpu-campaign-min/testcluster_venv/lib/python3.12/site-packages/amdsmi/amdsmi_interface_utils.py", line 76, in _check_res
+    raise AmdSmiLibraryException(ret_code)
+amdsmi.amdsmi_exception.AmdSmiLibraryException: Error code:
+	34 | AMDSMI_STATUS_DRIVER_NOT_LOADED - Driver not loaded
+grep: PI_large_test_default_perflog.log: No such file or directory
+[2026-12-11T23:02:38.245] error: *** JOB 161669 ON genoa1 CANCELLED AT 2026-12-11T23:02:38 DUE to SIGNAL Terminated ***

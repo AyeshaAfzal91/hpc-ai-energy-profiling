@@ -1,0 +1,67 @@
+### Starting TaskPrologue of job 5175918 on a0905 at Fri Dec 11 09:42:30 PM CET 2026
+Running on cores 96-111 with governor schedutil
+Fri Dec 11 21:42:30 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:13:00.0 Off |                    0 |
+| N/A   39C    P0             57W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+### Finished TaskPrologue
+
+>>> 21:42:31 setting=default benchmark=PI_large_test variant=graph0 gpu_id=0
+Performance:      111.237        0.216
+>>> 21:47:50 setting=default benchmark=rnanvt variant=graph0 gpu_id=0
+Performance:      557.484        0.043
+>>> 21:53:01 setting=default benchmark=eag1 variant=graph0 gpu_id=0
+Performance:       34.542        0.695
+>>> 21:58:13 setting=default benchmark=2md_start0 variant=graph0 gpu_id=0
+Performance:      213.859        0.112
+>>> 22:03:31 setting=default benchmark=FL_md1_berendsen variant=graph0 gpu_id=0
+Performance:      155.837        0.154
+>>> 22:08:42 setting=default benchmark=stmv_pme_nvt variant=graph0 gpu_id=0
+Performance:       21.301        1.127
+End: Fri Dec 11 10:13:58 PM CET 2026 / 1797023638
+=== JOB_STATISTICS ===
+=== current date     : Fri Dec 11 22:14:00 CET 2026
+= Job-ID             : 5175918 on alex
+= Job-Name           : defA100
+= Job-Command        : /home/hpc/ihpc/ihpc161h/Markus-BA-Thesis/gpu-campaign-min/run_gromacs_default_A100.sh
+= Initial workdir    : /home/hpc/ihpc/ihpc161h/Markus-BA-Thesis/gpu-campaign-min
+= Queue/Partition    : a100
+= Slurm account      : ihpc with QOS=normal
+= Features           : a100_40
+= Requested resources:  for 02:00:00
+= Elapsed runtime    : 00:31:51
+= Total RAM usage    : 1.6 GiB of assigned  GiB (%)
+= Node list          : a0905
+= Subm/Elig/Start/End: 2026-12-11T21:36:46 / 2026-12-11T21:36:46 / 2026-12-11T21:42:08 / 2026-12-11T22:13:59
+======================
+=== Quota infos ======
+    Path                 Used     SoftQ    HardQ    Gracetime  Filec    FileQ    FiHaQ    FileGrace    
+    /home/woody             0.0K  1000.0G  1500.0G        N/A       1    5,000K   7,500K        N/A    
+    /home/hpc              52.0G   104.9G   209.7G        N/A      77K     300K     400K        N/A    
+    /home/vault             0.0K  1048.6G  2097.2G        N/A       1      200K     400K        N/A    
+    /lustre                 4.0K     0.0K     0.0K        N/A       1       80K     250K        N/A    
+======================
+=== GPU utilization ==
+gpu_name, gpu_bus_id, pid, gpu_utilization [%], mem_utilization [%], max_memory_usage [MiB], time [ms]
+NVIDIA A100-SXM4-40GB, 00000000:13:00.0, 695055, 85 %, 1 %, 526 MiB, 305736 ms
+NVIDIA A100-SXM4-40GB, 00000000:13:00.0, 703907, 86 %, 0 %, 448 MiB, 297590 ms
+NVIDIA A100-SXM4-40GB, 00000000:13:00.0, 713053, 88 %, 5 %, 722 MiB, 299746 ms
+NVIDIA A100-SXM4-40GB, 00000000:13:00.0, 723387, 87 %, 0 %, 476 MiB, 304942 ms
+NVIDIA A100-SXM4-40GB, 00000000:13:00.0, 733811, 79 %, 0 %, 446 MiB, 297207 ms
+NVIDIA A100-SXM4-40GB, 00000000:13:00.0, 742056, 87 %, 8 %, 916 MiB, 303669 ms

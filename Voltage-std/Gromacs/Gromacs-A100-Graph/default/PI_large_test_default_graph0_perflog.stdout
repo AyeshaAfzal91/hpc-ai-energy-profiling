@@ -1,0 +1,41 @@
+                      :-) GROMACS - gmx mdrun, 2024.6 (-:
+
+Executable:   /apps/SPACK/1.1.1-alex/opt/spack/linux-almalinux9-zen3/gcc-11.5.0/gromacs-2024.6-zj3ygsfirx5adxtigcim7thhfpc3yk4x/bin/gmx
+Data prefix:  /apps/SPACK/1.1.1-alex/opt/spack/linux-almalinux9-zen3/gcc-11.5.0/gromacs-2024.6-zj3ygsfirx5adxtigcim7thhfpc3yk4x
+Working dir:  /home/hpc/ihpc/ihpc161h/GROMACS-BAthesis/runs/defA100-graph/default
+Command line:
+  gmx mdrun -nsteps -1 -maxh 0.083 -resethway -noconfout -ntomp 16 -bonded gpu -update gpu -pme gpu -nb gpu -ntmpi 1 -pin on -pinstride 1 -s /home/hpc/ihpc/ihpc161h/GROMACS-BAthesis/inputs/PI_large_test.tpr -deffnm PI_large_test_default_graph0_perflog -g PI_large_test_default_graph0_perflog.log -gpu_id 0
+
+Reading file /home/hpc/ihpc/ihpc161h/GROMACS-BAthesis/inputs/PI_large_test.tpr, VERSION 2020.4 (single precision)
+Note: file tpx version 119, software tpx version 134
+This run uses the 'GPU buffer ops' feature, enabled by the GMX_USE_GPU_BUFFER_OPS environment variable.
+
+Overriding nsteps with value passed on the command line: -1 steps
+Changing nstlist from 10 to 100, rlist from 1.4 to 1.534
+
+
+1 GPU selected for this run.
+Mapping of GPU IDs to the 2 GPU tasks in the 1 rank on this node:
+  PP:0,PME:0
+PP tasks will do (non-perturbed) short-ranged and most bonded interactions on the GPU
+PP task will update and constrain coordinates on the GPU
+PME tasks will do all aspects on the GPU
+Using 1 MPI thread
+Using 16 OpenMP threads 
+
+
+Overriding thread affinity set outside gmx mdrun
+starting mdrun 'Protein in water'
+-1 steps, infinite ps.
+
+step 95271: resetting all time and cycle counters
+
+Step 190900: Run time exceeded 0.082 hours, will terminate the run within 100 steps
+
+               Core t (s)   Wall t (s)        (%)
+       Time:     2369.489      148.114     1599.8
+                 (ns/day)    (hour/ns)
+Performance:      111.685        0.215
+
+GROMACS reminds you: "Put Me Inside SSC, Let's Test Superstring Theory, Oh Yoi Yoi Accelerate the Protons" (Gogol Bordello)
+

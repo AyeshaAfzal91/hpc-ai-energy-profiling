@@ -1,0 +1,1096 @@
+                   :-) GROMACS - gmx mdrun, 2025.2-spack (-:
+
+Copyright 1991-2025 The GROMACS Authors.
+GROMACS is free software; you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License
+as published by the Free Software Foundation; either version 2.1
+of the License, or (at your option) any later version.
+
+                         Current GROMACS contributors:
+       Mark Abraham           Andrey Alekseenko           Brian Andrews       
+      Vladimir Basov              Paul Bauer                Hugh Bird         
+      Eliane Briand               Ania Brown              Mahesh Doijade      
+      Giacomo Fiorin          Stefan Fleischmann          Sergey Gorelov      
+   Gilles Gouaillardet            Alan Gray              M. Eric Irrgang      
+   Farzaneh Jalalypour         Petter Johansson          Carsten Kutzner      
+    Grzegorz Łazarski         Justin A. Lemkul          Magnus Lundborg      
+       Pascal Merz             Vedran Miletić            Dmitry Morozov      
+     Lukas Müllender            Julien Nabet             Szilárd Páll      
+ Andrea Pasquadibisceglie     Michele Pellegrino         Nicola Piasentin     
+     Daniele Rapetti         Muhammad Umair Sadiq         Hubert Santuz       
+      Roland Schulz             Michael Shirts           Tatiana Shugaeva     
+     Alexey Shvetsov            Philip Turner            Alessandra Villa     
+ Sebastian Wingbermühle  
+
+                         Previous GROMACS contributors:
+        Emile Apol             Rossen Apostolov           James Barnett       
+  Herman J.C. Berendsen         Cathrine Bergh             Par Bjelkmar       
+      Christian Blau          Viacheslav Bolnykh            Kevin Boyd        
+    Aldert van Buuren          Carlo Camilloni           Rudi van Drunen      
+      Anton Feenstra           Oliver Fleetwood            Vytas Gapsys       
+       Gaurav Garg             Gerrit Groenhof            Bert de Groot       
+      Anca Hamuraru           Vincent Hindriksen          Victor Holanda      
+     Aleksei Iupinov              Joe Jordan            Christoph Junghans    
+    Prashanth Kanduri        Dimitrios Karkoulis           Peter Kasson       
+      Sebastian Kehl           Sebastian Keller             Jiri Kraus        
+       Per Larsson              Viveca Lindahl            Erik Marklund       
+    Pieter Meulenhoff           Teemu Murtola              Sander Pronk       
+      Alfons Sijbers            Balint Soproni         David van der Spoel    
+      Peter Tieleman            Carsten Uphoff             Jon Vincent        
+     Teemu Virolainen         Christian Wennberg           Maarten Wolf       
+      Artem Zhmurov       
+
+                  Coordinated by the GROMACS project leaders:
+                           Berk Hess and Erik Lindahl
+
+GROMACS:      gmx mdrun, version 2025.2-spack
+Executable:   /apps/SPACK/0.23.0/opt/linux-almalinux9-zen4/gcc-11.4.1/gromacs-2025.2-y4v7dqwvnpcybafuodisfw35wrrzwytk/bin/gmx
+Data prefix:  /apps/SPACK/0.23.0/opt/linux-almalinux9-zen4/gcc-11.4.1/gromacs-2025.2-y4v7dqwvnpcybafuodisfw35wrrzwytk
+Working dir:  /home/hpc/ihpc/ihpc161h/GROMACS-BAthesis/runs/gromacs_H100_cap200/340
+Process ID:   3530809
+Command line:
+  gmx mdrun -nsteps 200000 -maxh 0.2 -ntomp 16 -bonded gpu -update gpu -pme gpu -nb gpu -ntmpi 1 -pin on -pinstride 1 -s /home/hpc/ihpc/ihpc161h/GROMACS-BAthesis/inputs/PI_large_test.tpr -deffnm PI_large_test_340_h11-11_perflog -g PI_large_test_340_h11-11_perflog.log -gpu_id 0
+
+GROMACS version:     2025.2-spack
+Precision:           mixed
+Memory model:        64 bit
+MPI library:         thread_mpi
+OpenMP support:      enabled (GMX_OPENMP_MAX_THREADS = 128)
+GPU support:         CUDA
+NBNxM GPU setup:     super-cluster 2x2x2 / cluster 8 (cluster-pair splitting on)
+SIMD instructions:   AVX_512
+CPU FFT library:     Intel MKL version 2024.0.2 Build 20240823
+GPU FFT library:     cuFFT
+Multi-GPU FFT:       none
+RDTSCP usage:        enabled
+TNG support:         enabled
+Hwloc support:       hwloc-2.11.1
+Tracing support:     disabled
+C compiler:          /apps/SPACK/0.23.0/lib/spack/env/gcc/gcc GNU 11.5.0
+C compiler flags:    -fexcess-precision=fast -funroll-all-loops -march=skylake-avx512 -Wno-missing-field-initializers -O3 -DNDEBUG
+C++ compiler:        /apps/SPACK/0.23.0/lib/spack/env/gcc/g++ GNU 11.5.0
+C++ compiler flags:  -fexcess-precision=fast -funroll-all-loops -march=skylake-avx512 -Wno-missing-field-initializers -Wno-cast-function-type-strict SHELL:-fopenmp -O3 -DNDEBUG
+BLAS library:        External - user-supplied
+LAPACK library:      External - user-supplied
+CUDA compiler:       /apps/SPACK/0.23.0/opt/linux-almalinux9-x86_64_v4/gcc-11.4.1/cuda-12.6.2-vbdp42yzhdfbmub242scq4oxzy2bno5g/bin/nvcc nvcc: NVIDIA (R) Cuda compiler driver;Copyright (c) 2005-2024 NVIDIA Corporation;Built on Thu_Sep_12_02:18:05_PDT_2024;Cuda compilation tools, release 12.6, V12.6.77;Build cuda_12.6.r12.6/compiler.34841621_0
+CUDA compiler flags: -O3 -DNDEBUG
+CUDA driver:         13.20
+CUDA runtime:        12.60
+
+
+Running on 1 node with total 32 cores, 32 processing units, 1 compatible GPU
+Hardware detected on host h11-11:
+  CPU info:
+    Vendor: AMD
+    Brand:  AMD EPYC 9554 64-Core Processor                
+    Family: 25   Model: 17   Stepping: 1
+    Features: aes amd apic avx avx2 avx512f avx512cd avx512bw avx512vl avx512bf16 avx512secondFMA clfsh cmov cx8 cx16 f16c fma htt lahf misalignsse mmx msr nonstop_tsc pcid pclmuldq pdpe1gb popcnt pse rdrnd rdtscp sha sse2 sse3 sse4a sse4.1 sse4.2 ssse3
+  Hardware topology: Full, with devices
+    Packages, cores, and logical processors:
+    [indices refer to OS logical processors]
+      Package  0:
+      Package  1: [  64] [  65] [  66] [  67] [  68] [  69] [  70] [  71] [  72] [  73] [  74] [  75] [  76] [  77] [  78] [  79] [  80] [  81] [  82] [  83] [  84] [  85] [  86] [  87] [  88] [  89] [  90] [  91] [  92] [  93] [  94] [  95]
+    CPU limit set by OS: -1   Recommended max number of threads: 32
+    Numa nodes:
+      Node  0 (100514807808 bytes mem):
+      Node  1 (101464154112 bytes mem):
+      Node  2 (101464158208 bytes mem):
+      Node  3 (101464154112 bytes mem):
+      Node  4 (101464158208 bytes mem):  64  65  66  67  68  69  70  71  72  73  74  75  76  77  78  79
+      Node  5 (101464154112 bytes mem):  80  81  82  83  84  85  86  87  88  89  90  91  92  93  94  95
+      Node  6 (101464158208 bytes mem):
+      Node  7 (101364518912 bytes mem):
+      Latency:
+               0     1     2     3     4     5     6     7
+         0  1.00  1.20  1.20  1.20  3.20  3.20  3.20  3.20
+         1  1.20  1.00  1.20  1.20  3.20  3.20  3.20  3.20
+         2  1.20  1.20  1.00  1.20  3.20  3.20  3.20  3.20
+         3  1.20  1.20  1.20  1.00  3.20  3.20  3.20  3.20
+         4  3.20  3.20  3.20  3.20  1.00  1.20  1.20  1.20
+         5  3.20  3.20  3.20  3.20  1.20  1.00  1.20  1.20
+         6  3.20  3.20  3.20  3.20  1.20  1.20  1.00  1.20
+         7  3.20  3.20  3.20  3.20  1.20  1.20  1.20  1.00
+    Caches:
+      L1: 32768 bytes, linesize 64 bytes, assoc. 8, shared 1 ways
+      L2: 1048576 bytes, linesize 64 bytes, assoc. 8, shared 1 ways
+      L3: 33554432 bytes, linesize 64 bytes, assoc. 16, shared 8 ways
+    PCI devices:
+      0000:41:00.0  Id: 15b3:101f  Class: 0x0200  Numa: 0
+      0000:41:00.1  Id: 15b3:101f  Class: 0x0200  Numa: 0
+      0000:61:00.0  Id: 144d:a826  Class: 0x0108  Numa: 1
+      0000:62:00.0  Id: 144d:a826  Class: 0x0108  Numa: 1
+      0000:64:00.0  Id: 1a03:2000  Class: 0x0300  Numa: 1
+      0000:23:00.0  Id: 15b3:1021  Class: 0x0207  Numa: 2
+      0000:26:00.0  Id: 10de:2339  Class: 0x0302  Numa: 2
+      0000:03:00.0  Id: 15b3:1021  Class: 0x0207  Numa: 3
+      0000:06:00.0  Id: 10de:2339  Class: 0x0302  Numa: 3
+      0000:07:00.0  Id: 8086:1533  Class: 0x0200  Numa: 3
+      0000:c3:00.0  Id: 15b3:1021  Class: 0x0207  Numa: 4
+      0000:c6:00.0  Id: 10de:2339  Class: 0x0302  Numa: 4
+      0000:a3:00.0  Id: 15b3:1021  Class: 0x0207  Numa: 6
+      0000:a6:00.0  Id: 10de:2339  Class: 0x0302  Numa: 6
+  GPU info:
+    Number of GPUs detected: 1
+    #0: NVIDIA NVIDIA H100, compute cap.: 9.0, ECC: yes, stat: compatible
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+M. J. Abraham, T. Murtola, R. Schulz, S. Páll, J. C. Smith, B. Hess, E.
+Lindahl
+GROMACS: High performance molecular simulations through multi-level
+parallelism from laptops to supercomputers
+SoftwareX (2015)
+DOI: 10.1016/j.softx.2015.06.001
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+S. Páll, M. J. Abraham, C. Kutzner, B. Hess, E. Lindahl
+Tackling Exascale Software Challenges in Molecular Dynamics Simulations with
+GROMACS
+In S. Markidis & E. Laure (Eds.), Solving Software Challenges for Exascale (2015)
+DOI: 10.1007/978-3-319-15976-8_1
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+S. Pronk, S. Páll, R. Schulz, P. Larsson, P. Bjelkmar, R. Apostolov, M. R.
+Shirts, J. C. Smith, P. M. Kasson, D. van der Spoel, B. Hess, E. Lindahl
+GROMACS 4.5: a high-throughput and highly parallel open source molecular
+simulation toolkit
+Bioinformatics (2013)
+DOI: 10.1093/bioinformatics/btt055
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+B. Hess, C. Kutzner, D. van der Spoel, E. Lindahl
+GROMACS 4: Algorithms for highly efficient, load-balanced, and scalable
+molecular simulation
+J. Chem. Theory Comput. (2008)
+DOI: 10.1021/ct700301q
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+D. van der Spoel, E. Lindahl, B. Hess, G. Groenhof, A. E. Mark, H. J. C.
+Berendsen
+GROMACS: Fast, Flexible and Free
+J. Comp. Chem. (2005)
+DOI: 10.1002/jcc.20291
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+E. Lindahl, B. Hess, D. van der Spoel
+GROMACS 3.0: A package for molecular simulation and trajectory analysis
+J. Mol. Mod. (2001)
+DOI: 10.1007/s008940100045
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+H. J. C. Berendsen, D. van der Spoel and R. van Drunen
+GROMACS: A message-passing parallel molecular dynamics implementation
+Comp. Phys. Comm. (1995)
+DOI: 10.1016/0010-4655(95)00042-E
+-------- -------- --- Thank You --- -------- --------
+
+Input Parameters:
+   integrator                     = md
+   tinit                          = 0
+   dt                             = 0.002
+   nsteps                         = 50000
+   init-step                      = 0
+   simulation-part                = 1
+   mts                            = false
+   mass-repartition-factor        = 1
+   comm-mode                      = Linear
+   nstcomm                        = 100
+   bd-fric                        = 0
+   ld-seed                        = -320700664
+   emtol                          = 10
+   emstep                         = 0.01
+   niter                          = 20
+   fcstep                         = 0
+   nstcgsteep                     = 1000
+   nbfgscorr                      = 10
+   rtpi                           = 0.05
+   nstxout                        = 5000
+   nstvout                        = 5000
+   nstfout                        = 0
+   nstlog                         = 5000
+   nstcalcenergy                  = 100
+   nstenergy                      = 5000
+   nstxout-compressed             = 1000
+   compressed-x-precision         = 100
+   cutoff-scheme                  = Verlet
+   nstlist                        = 10
+   pbc                            = xyz
+   periodic-molecules             = false
+   verlet-buffer-tolerance        = 0.005
+   verlet-buffer-pressure-tolerance = -1
+   rlist                          = 1.4
+   coulombtype                    = PME
+   coulomb-modifier               = Potential-shift
+   rcoulomb-switch                = 0
+   rcoulomb                       = 1.4
+   epsilon-r                      = 1
+   epsilon-rf                     = inf
+   vdw-type                       = Cut-off
+   vdw-modifier                   = Potential-shift
+   rvdw-switch                    = 0
+   rvdw                           = 1.4
+   DispCorr                       = EnerPres
+   table-extension                = 1
+   fourierspacing                 = 0.16
+   fourier-nx                     = 80
+   fourier-ny                     = 80
+   fourier-nz                     = 80
+   pme-order                      = 4
+   ewald-rtol                     = 1e-05
+   ewald-rtol-lj                  = 0.001
+   lj-pme-comb-rule               = Geometric
+   ewald-geometry                 = 3d
+   epsilon-surface                = 0
+   ensemble-temperature-setting   = constant
+   ensemble-temperature           = 300
+   tcoupl                         = V-rescale
+   nsttcouple                     = 10
+   nh-chain-length                = 0
+   print-nose-hoover-chain-variables = false
+   pcoupl                         = No
+   refcoord-scaling               = No
+   posres-com (0x3):
+   posres-comB (0x3):
+   QMMM                           = false
+qm-opts:
+   ngQM                           = 0
+   constraint-algorithm           = Lincs
+   continuation                   = false
+   Shake-SOR                      = false
+   shake-tol                      = 0.0001
+   lincs-order                    = 4
+   lincs-iter                     = 1
+   lincs-warnangle                = 30
+   nwall                          = 0
+   wall-type                      = 9-3
+   wall-r-linpot                  = -1
+   wall-atomtype[0]               = -1
+   wall-atomtype[1]               = -1
+   wall-density[0]                = 0
+   wall-density[1]                = 0
+   wall-ewald-zfac                = 3
+   pull                           = false
+   awh                            = false
+   rotation                       = false
+   interactiveMD                  = false
+   disre                          = No
+   disre-weighting                = Conservative
+   disre-mixed                    = false
+   dr-fc                          = 1000
+   dr-tau                         = 0
+   nstdisreout                    = 100
+   orire-fc                       = 0
+   orire-tau                      = 0
+   nstorireout                    = 100
+   free-energy                    = no
+   cos-acceleration               = 0
+   deform (3x3):
+      deform[    0]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      deform[    1]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      deform[    2]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+   simulated-tempering            = false
+   swapcoords                     = no
+   userint1                       = 0
+   userint2                       = 0
+   userint3                       = 0
+   userint4                       = 0
+   userreal1                      = 0
+   userreal2                      = 0
+   userreal3                      = 0
+   userreal4                      = 0
+   applied-forces:
+     electric-field:
+       x:
+         E0                       = 0
+         omega                    = 0
+         t0                       = 0
+         sigma                    = 0
+       y:
+         E0                       = 0
+         omega                    = 0
+         t0                       = 0
+         sigma                    = 0
+       z:
+         E0                       = 0
+         omega                    = 0
+         t0                       = 0
+         sigma                    = 0
+     density-guided-simulation:
+       active                     = false
+       group                      = protein
+       similarity-measure         = inner-product
+       atom-spreading-weight      = unity
+       force-constant             = 1e+09
+       gaussian-transform-spreading-width = 0.2
+       gaussian-transform-spreading-range-in-multiples-of-width = 4
+       reference-density-filename = reference.mrc
+       nst                        = 1
+       normalize-densities        = true
+       adaptive-force-scaling     = false
+       adaptive-force-scaling-time-constant = 4
+grpopts:
+   nrdf:     20301.8      324933
+   ref-t:         300         300
+   tau-t:         0.1         0.1
+annealing:          No          No
+annealing-npoints:           0           0
+   acc:	           0           0           0
+   nfreeze:           N           N           N
+   energygrp-flags[  0]: 0
+
+The -nsteps functionality is deprecated, and may be removed in a future version. Consider using gmx convert-tpr -nsteps or changing the appropriate .mdp file field.
+
+Overriding nsteps with value passed on the command line: 200000 steps, 400 ps
+Changing nstlist from 10 to 100, rlist from 1.4 to 1.534
+
+
+When checking whether update groups are usable:
+  Domain decomposition is not active, so there is no need for update groups
+
+Local state does not use filler particles
+
+1 GPU selected for this run.
+Mapping of GPU IDs to the 2 GPU tasks in the 1 rank on this node:
+  PP:0,PME:0
+PP tasks will do (non-perturbed) short-ranged and most bonded interactions on the GPU
+PP task will update and constrain coordinates on the GPU
+PME tasks will do all aspects on the GPU
+Using 1 MPI thread
+Using 16 OpenMP threads 
+
+System total charge: 0.000
+Will do PME sum in reciprocal space for electrostatic interactions.
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+U. Essmann, L. Perera, M. L. Berkowitz, T. Darden, H. Lee, L. G. Pedersen 
+A smooth particle mesh Ewald method
+J. Chem. Phys. (1995)
+DOI: 10.1063/1.470117
+-------- -------- --- Thank You --- -------- --------
+
+Using a Gaussian width (1/beta) of 0.448228 nm for Ewald
+Potential shift: LJ r^-12: -1.764e-02 r^-6: -1.328e-01, Ewald -7.143e-06
+Initialized non-bonded Coulomb Ewald tables, spacing: 1.10e-03 size: 1270
+
+Generated table with 1267 data points for 1-4 COUL.
+Tabscale = 500 points/nm
+Generated table with 1267 data points for 1-4 LJ6.
+Tabscale = 500 points/nm
+Generated table with 1267 data points for 1-4 LJ12.
+Tabscale = 500 points/nm
+Long Range LJ corr.: <C6> 3.0123e-04
+
+
+Using GPU 8x4 nonbonded short-range kernels
+
+NBNxM GPU setup: super-cluster 2x2x2
+
+Using a dual 8x4 pair-list setup updated with dynamic, rolling pruning:
+  outer list: updated every 100 steps, buffer 0.134 nm, rlist 1.534 nm
+  inner list: updated every  12 steps, buffer 0.002 nm, rlist 1.402 nm
+At tolerance 0.005 kJ/mol/ps per atom, equivalent classical 1x1 list would be:
+  outer list: updated every 100 steps, buffer 0.290 nm, rlist 1.690 nm
+  inner list: updated every  12 steps, buffer 0.052 nm, rlist 1.452 nm
+
+The average pressure is off by at most 0.18 bar due to missing LJ interactions
+
+Using Lorentz-Berthelot Lennard-Jones combination rule
+Removing pbc first time
+
+Overriding thread affinity set outside gmx mdrun
+
+Pinning threads with a user-specified logical cpu stride of 1
+
+Initializing LINear Constraint Solver
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+B. Hess, H. Bekker, H. J. C. Berendsen, J. G. E. M. Fraaije
+LINCS: A Linear Constraint Solver for molecular simulations
+J. Comp. Chem. (1997)
+DOI: 10.1002/(sici)1096-987x(199709)18:12<1463::aid-jcc4>3.0.co;2-h
+-------- -------- --- Thank You --- -------- --------
+
+The number of constraints is 3794
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+S. Miyamoto, P. A. Kollman
+SETTLE: An Analytical Version of the SHAKE and RATTLE Algorithms for Rigid
+Water Models
+J. Comp. Chem. (1992)
+DOI: 10.1002/jcc.540130805
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+G. Bussi, D. Donadio, M. Parrinello
+Canonical sampling through velocity rescaling
+J. Chem. Phys. (2007)
+DOI: 10.1063/1.2408420
+-------- -------- --- Thank You --- -------- --------
+
+There are: 170320 Atoms
+
+Updating coordinates and applying constraints on the GPU.
+
+Constraining the starting coordinates (step 0)
+
+Constraining the coordinates at t0-dt (step 0)
+Center of mass motion removal mode is Linear
+We have the following groups for center of mass motion removal:
+  0:  rest
+RMS relative constraint deviation after constraining: 3.42e-06
+Initial temperature: 300.736 K
+
+Started mdrun on rank 0 Tue May 12 04:49:07 2026
+
+           Step           Time
+              0        0.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.71488e+03    1.76025e+04    2.50605e+04    8.62565e+02    7.82071e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.51629e+04    3.21639e+05   -7.67831e+03   -2.83544e+06    5.07500e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41318e+06    4.38022e+05   -1.97516e+06   -1.97516e+06    3.05195e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -1.62712e+02    3.42123e-06
+
+           Step           Time
+           5000       10.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.62979e+03    1.74087e+04    2.51100e+04    9.21478e+02    7.86008e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.56117e+04    3.15996e+05   -7.67831e+03   -2.82685e+06    5.19320e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.40979e+06    4.29478e+05   -1.98032e+06   -1.97491e+06    2.99242e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -3.68456e+02    3.42123e-06
+
+step 6100: timed with pme grid 80 80 80, coulomb cutoff 1.400: 263.1 M-cycles
+step 6300: timed with pme grid 64 64 64, coulomb cutoff 1.643: 361.5 M-cycles
+step 6500: timed with pme grid 72 72 72, coulomb cutoff 1.461: 269.4 M-cycles
+step 6700: timed with pme grid 80 80 80, coulomb cutoff 1.400: 247.9 M-cycles
+step 6900: timed with pme grid 72 72 72, coulomb cutoff 1.461: 274.6 M-cycles
+step 7100: timed with pme grid 80 80 80, coulomb cutoff 1.400: 260.6 M-cycles
+              optimal pme grid 80 80 80, coulomb cutoff 1.400
+           Step           Time
+          10000       20.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.73778e+03    1.74499e+04    2.50739e+04    9.37217e+02    7.81665e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.52487e+04    3.15728e+05   -7.67831e+03   -2.82988e+06    5.05958e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41351e+06    4.32999e+05   -1.98051e+06   -1.97491e+06    3.01695e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -3.70831e+02    3.42123e-06
+
+           Step           Time
+          15000       30.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.45575e+03    1.74758e+04    2.50906e+04    8.88988e+02    8.02119e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.49534e+04    3.17927e+05   -7.67831e+03   -2.83177e+06    5.00198e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41363e+06    4.31469e+05   -1.98217e+06   -1.97483e+06    3.00629e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.16080e+02    3.42123e-06
+
+           Step           Time
+          20000       40.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.66621e+03    1.74978e+04    2.49090e+04    8.96701e+02    7.93789e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.51080e+04    3.16860e+05   -7.67831e+03   -2.82948e+06    4.90836e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41237e+06    4.31017e+05   -1.98136e+06   -1.97480e+06    3.00314e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.50580e+02    3.42123e-06
+
+           Step           Time
+          25000       50.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.83195e+03    1.77217e+04    2.49759e+04    8.79190e+02    7.89212e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.51746e+04    3.19616e+05   -7.67831e+03   -2.83320e+06    5.16148e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41263e+06    4.33372e+05   -1.97925e+06   -1.97472e+06    3.01955e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.48444e+02    3.42123e-06
+
+           Step           Time
+          30000       60.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.37816e+03    1.81141e+04    2.48454e+04    9.33157e+02    7.87243e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.54406e+04    3.17538e+05   -7.67831e+03   -2.82967e+06    5.09498e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41113e+06    4.29966e+05   -1.98116e+06   -1.97461e+06    2.99582e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.73508e+02    3.42123e-06
+
+           Step           Time
+          35000       70.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.65816e+03    1.73779e+04    2.48831e+04    8.83454e+02    7.91589e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.52691e+04    3.18198e+05   -7.67831e+03   -2.83163e+06    5.01710e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41310e+06    4.29581e+05   -1.98352e+06   -1.97458e+06    2.99313e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.68215e+02    3.42123e-06
+
+           Step           Time
+          40000       80.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.68381e+03    1.72059e+04    2.50482e+04    8.21940e+02    7.87176e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.51574e+04    3.20395e+05   -7.67831e+03   -2.83632e+06    5.11364e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41570e+06    4.31025e+05   -1.98467e+06   -1.97456e+06    3.00320e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -1.88927e+02    3.42123e-06
+
+           Step           Time
+          45000       90.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.79049e+03    1.75091e+04    2.49409e+04    8.64954e+02    7.87298e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.51865e+04    3.19109e+05   -7.67831e+03   -2.83147e+06    5.14078e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41173e+06    4.30719e+05   -1.98102e+06   -1.97447e+06    3.00106e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.43418e+02    3.42123e-06
+
+           Step           Time
+          50000      100.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.70661e+03    1.77020e+04    2.50321e+04    9.10389e+02    8.03892e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.51564e+04    3.17317e+05   -7.67831e+03   -2.83033e+06    5.05260e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41210e+06    4.31224e+05   -1.98087e+06   -1.97441e+06    3.00458e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.36765e+02    3.42123e-06
+
+           Step           Time
+          55000      110.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.57453e+03    1.74483e+04    2.50481e+04    7.97154e+02    8.04604e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.55311e+04    3.18407e+05   -7.67831e+03   -2.83336e+06    4.97797e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41420e+06    4.29338e+05   -1.98487e+06   -1.97437e+06    2.99144e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.53145e+02    3.42123e-06
+
+           Step           Time
+          60000      120.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.80722e+03    1.77380e+04    2.49322e+04    9.04582e+02    7.91757e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.49842e+04    3.19354e+05   -7.67831e+03   -2.83262e+06    5.04380e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41261e+06    4.31571e+05   -1.98104e+06   -1.97429e+06    3.00700e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.24999e+02    3.42123e-06
+
+           Step           Time
+          65000      130.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.67454e+03    1.78824e+04    2.50412e+04    8.30485e+02    7.95524e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.52013e+04    3.16470e+05   -7.67831e+03   -2.83069e+06    5.08289e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41323e+06    4.31776e+05   -1.98145e+06   -1.97425e+06    3.00843e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -3.18602e+02    3.42123e-06
+
+           Step           Time
+          70000      140.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.56036e+03    1.76806e+04    2.50538e+04    8.33588e+02    7.92161e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.50827e+04    3.17373e+05   -7.67831e+03   -2.82974e+06    5.00090e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41191e+06    4.30063e+05   -1.98185e+06   -1.97421e+06    2.99649e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.52831e+02    3.42123e-06
+
+           Step           Time
+          75000      150.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.75374e+03    1.78703e+04    2.48549e+04    9.12567e+02    7.83258e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.50966e+04    3.18876e+05   -7.67831e+03   -2.83295e+06    5.04310e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41339e+06    4.30783e+05   -1.98261e+06   -1.97410e+06    3.00151e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.70133e+02    3.42123e-06
+
+           Step           Time
+          80000      160.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.73584e+03    1.73853e+04    2.50313e+04    8.50325e+02    7.97298e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.51991e+04    3.16097e+05   -7.67831e+03   -2.82878e+06    5.03739e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41215e+06    4.30292e+05   -1.98186e+06   -1.97411e+06    2.99809e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.88539e+02    3.42123e-06
+
+           Step           Time
+          85000      170.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.85703e+03    1.75985e+04    2.49591e+04    9.06154e+02    7.95406e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.50089e+04    3.17861e+05   -7.67831e+03   -2.83164e+06    5.03612e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41314e+06    4.33183e+05   -1.97996e+06   -1.97403e+06    3.01823e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.77379e+02    3.42123e-06
+
+           Step           Time
+          90000      180.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.67482e+03    1.76666e+04    2.51276e+04    8.46567e+02    7.93372e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.53301e+04    3.17228e+05   -7.67831e+03   -2.83034e+06    5.00679e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41220e+06    4.29124e+05   -1.98308e+06   -1.97394e+06    2.98995e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.59056e+02    3.42123e-06
+
+           Step           Time
+          95000      190.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.72766e+03    1.78524e+04    2.50072e+04    8.80189e+02    7.90388e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.49161e+04    3.18048e+05   -7.67831e+03   -2.83076e+06    5.09378e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41201e+06    4.30567e+05   -1.98144e+06   -1.97389e+06    3.00000e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.70021e+02    3.42123e-06
+
+           Step           Time
+         100000      200.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.72976e+03    1.76375e+04    2.49411e+04    9.06499e+02    7.88847e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.53253e+04    3.16246e+05   -7.67831e+03   -2.82990e+06    5.12876e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41277e+06    4.31474e+05   -1.98130e+06   -1.97385e+06    3.00632e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -3.05916e+02    3.42123e-06
+
+           Step           Time
+         105000      210.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.78868e+03    1.74915e+04    2.50613e+04    8.52759e+02    7.84415e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.51354e+04    3.17813e+05   -7.67831e+03   -2.83074e+06    5.19388e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41224e+06    4.29740e+05   -1.98250e+06   -1.97376e+06    2.99424e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.70992e+02    3.42123e-06
+
+           Step           Time
+         110000      220.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.65425e+03    1.75545e+04    2.52327e+04    8.42266e+02    7.88338e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.52943e+04    3.18005e+05   -7.67831e+03   -2.82979e+06    5.09389e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41090e+06    4.29949e+05   -1.98096e+06   -1.97369e+06    2.99570e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -3.00221e+02    3.42123e-06
+
+           Step           Time
+         115000      230.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.71186e+03    1.76859e+04    2.49538e+04    9.24248e+02    7.83871e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.53052e+04    3.19276e+05   -7.67831e+03   -2.83297e+06    5.09408e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41286e+06    4.30718e+05   -1.98214e+06   -1.97368e+06    3.00105e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.48937e+02    3.42123e-06
+
+           Step           Time
+         120000      240.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.68939e+03    1.76103e+04    2.49703e+04    9.47258e+02    7.91848e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.51944e+04    3.20047e+05   -7.67831e+03   -2.83411e+06    5.06064e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41335e+06    4.29892e+05   -1.98346e+06   -1.97363e+06    2.99530e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -1.63612e+02    3.42123e-06
+
+           Step           Time
+         125000      250.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.81938e+03    1.74495e+04    2.48894e+04    8.65742e+02    7.93153e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.50410e+04    3.18333e+05   -7.67831e+03   -2.83267e+06    5.04586e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41397e+06    4.30436e+05   -1.98353e+06   -1.97355e+06    2.99909e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.88259e+02    3.42123e-06
+
+           Step           Time
+         130000      260.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.76276e+03    1.73311e+04    2.50366e+04    9.00068e+02    7.86526e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.52112e+04    3.18663e+05   -7.67831e+03   -2.83064e+06    4.97317e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41158e+06    4.30164e+05   -1.98142e+06   -1.97354e+06    2.99719e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.36030e+02    3.42123e-06
+
+           Step           Time
+         135000      270.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.85867e+03    1.76924e+04    2.49536e+04    8.80006e+02    7.86827e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.52912e+04    3.17623e+05   -7.67831e+03   -2.82866e+06    5.00579e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41016e+06    4.31553e+05   -1.97861e+06   -1.97347e+06    3.00688e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.71210e+02    3.42123e-06
+
+           Step           Time
+         140000      280.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.41837e+03    1.73755e+04    2.50694e+04    8.55776e+02    7.99267e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.53703e+04    3.17058e+05   -7.67831e+03   -2.82758e+06    4.89435e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41022e+06    4.30787e+05   -1.97943e+06   -1.97344e+06    3.00154e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.28694e+02    3.42123e-06
+
+           Step           Time
+         145000      290.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.61261e+03    1.74440e+04    2.50800e+04    9.02128e+02    7.90600e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.53024e+04    3.16604e+05   -7.67831e+03   -2.82635e+06    5.00657e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.40917e+06    4.28961e+05   -1.98021e+06   -1.97337e+06    2.98882e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.58738e+02    3.42123e-06
+
+           Step           Time
+         150000      300.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.75552e+03    1.72341e+04    2.48766e+04    8.59449e+02    7.94710e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.52432e+04    3.18624e+05   -7.67831e+03   -2.83364e+06    5.09581e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41468e+06    4.31102e+05   -1.98358e+06   -1.97336e+06    3.00373e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.66588e+02    3.42123e-06
+
+           Step           Time
+         155000      310.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.74726e+03    1.77873e+04    2.49326e+04    9.45181e+02    7.70700e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.52408e+04    3.18914e+05   -7.67831e+03   -2.83444e+06    4.98741e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41485e+06    4.30921e+05   -1.98393e+06   -1.97326e+06    3.00247e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.88880e+02    3.42123e-06
+
+           Step           Time
+         160000      320.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.97397e+03    1.75359e+04    2.48486e+04    8.25200e+02    7.77861e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.51066e+04    3.16765e+05   -7.67831e+03   -2.83089e+06    4.96015e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41377e+06    4.31474e+05   -1.98230e+06   -1.97328e+06    3.00632e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -3.43134e+02    3.42123e-06
+
+           Step           Time
+         165000      330.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.57195e+03    1.80849e+04    2.50623e+04    8.43891e+02    7.93286e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.53954e+04    3.19198e+05   -7.67831e+03   -2.83145e+06    4.92427e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41112e+06    4.30256e+05   -1.98086e+06   -1.97321e+06    2.99784e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -1.95508e+02    3.42123e-06
+
+           Step           Time
+         170000      340.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.91070e+03    1.76249e+04    2.49245e+04    8.98255e+02    7.95910e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.51120e+04    3.16035e+05   -7.67831e+03   -2.82806e+06    5.07730e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41119e+06    4.31119e+05   -1.98008e+06   -1.97316e+06    3.00385e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.56374e+02    3.42123e-06
+
+           Step           Time
+         175000      350.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.80613e+03    1.75503e+04    2.52289e+04    8.94453e+02    7.86562e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.50465e+04    3.18478e+05   -7.67831e+03   -2.83270e+06    4.90889e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41360e+06    4.29552e+05   -1.98405e+06   -1.97308e+06    2.99293e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.65487e+02    3.42123e-06
+
+           Step           Time
+         180000      360.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.73735e+03    1.78371e+04    2.50211e+04    9.61813e+02    7.90618e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.51636e+04    3.17899e+05   -7.67831e+03   -2.82977e+06    5.08201e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41084e+06    4.29828e+05   -1.98101e+06   -1.97304e+06    2.99486e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.31396e+02    3.42123e-06
+
+           Step           Time
+         185000      370.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.55344e+03    1.76055e+04    2.50496e+04    8.68171e+02    8.02735e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.54860e+04    3.17070e+05   -7.67831e+03   -2.83077e+06    5.01632e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41277e+06    4.27123e+05   -1.98565e+06   -1.97299e+06    2.97601e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.84499e+02    3.42123e-06
+
+           Step           Time
+         190000      380.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.72780e+03    1.75452e+04    2.48669e+04    8.38522e+02    7.80182e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.54813e+04    3.16424e+05   -7.67831e+03   -2.82928e+06    5.13529e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41213e+06    4.31106e+05   -1.98103e+06   -1.97296e+06    3.00376e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -3.31311e+02    3.42123e-06
+
+           Step           Time
+         195000      390.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.90955e+03    1.77283e+04    2.48934e+04    8.06135e+02    7.89905e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.52101e+04    3.17518e+05   -7.67831e+03   -2.82959e+06    5.03423e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41127e+06    4.30120e+05   -1.98115e+06   -1.97292e+06    2.99689e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -3.47227e+02    3.42123e-06
+
+           Step           Time
+         200000      400.00000
+
+Writing checkpoint, step 200000 at Tue May 12 04:51:52 2026
+
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.63178e+03    1.76803e+04    2.49576e+04    8.33284e+02    7.99934e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.53080e+04    3.18509e+05   -7.67831e+03   -2.83082e+06    5.08570e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41150e+06    4.32269e+05   -1.97923e+06   -1.97284e+06    3.01186e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.06346e+02    3.42123e-06
+
+
+Energy conservation over simulation part #1 of length 400 ps, time 0 to 400 ps
+  Conserved energy drift: 3.41e-05 kJ/mol/ps per atom
+
+
+	<======  ###############  ==>
+	<====  A V E R A G E S  ====>
+	<==  ###############  ======>
+
+	Statistics over 200001 steps using 2001 frames
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.70307e+03    1.76051e+04    2.49879e+04    8.73311e+02    7.89667e+03
+     Coulomb-14        LJ (SR)  Disper. corr.   Coulomb (SR)   Coul. recip.
+    4.52387e+04    3.17985e+05   -7.67831e+03   -2.83128e+06    5.05336e+03
+      Potential    Kinetic En.   Total Energy  Conserved En.    Temperature
+   -2.41262e+06    4.30559e+05   -1.98206e+06   -1.97388e+06    2.99995e+02
+ Pres. DC (bar) Pressure (bar)   Constr. rmsd
+   -7.34570e+01   -2.66791e+02    0.00000e+00
+
+   Total Virial (kJ/mol)
+    1.57551e+05    1.28595e+02    4.91466e+01
+    1.28582e+02    1.57515e+05   -5.21818e+01
+    4.91399e+01   -5.21938e+01    1.57343e+05
+
+   Pressure (bar)
+   -2.69275e+02   -3.89804e+00   -9.78343e-01
+   -3.89780e+00   -2.67859e+02    8.21143e-01
+   -9.78213e-01    8.21372e-01   -2.63238e+02
+
+T-Protein_DNA_MG_ZNA_ZNB    T-NA_CL_SOL
+    3.00079e+02    2.99989e+02
+
+
+	M E G A - F L O P S   A C C O U N T I N G
+
+ NB=Group-cutoff nonbonded kernels    NxN=N-by-N cluster Verlet kernels
+ RF=Reaction-Field  VdW=Van der Waals  QSTab=quadratic-spline table
+ W3=SPC/TIP3p  W4=TIP4p (single or pairs)
+ V&F=Potential and force  V=Potential only  F=Force only
+
+ Computing:                               M-Number         M-Flops  % Flops
+-----------------------------------------------------------------------------
+ Pair Search distance check           47269.739392      425427.655     0.0
+ NxN Ewald Elec. + LJ [F]          58472197.825536  3859165056.485    98.4
+ NxN Ewald Elec. + LJ [V&F]          590923.501888    63228814.702     1.6
+ Shift-X                                340.810320        2044.862     0.0
+ Virial                                 340.900365        6136.207     0.0
+ Stop-CM                                340.980640        3409.806     0.0
+ Calc-Ekin                             6813.140640      183954.797     0.0
+ Lincs                                    0.007588           0.455     0.0
+ Lincs-Mat                                0.039360           0.157     0.0
+ Constraint-V                             0.169516           1.526     0.0
+ Settle                                   0.107952          39.942     0.0
+-----------------------------------------------------------------------------
+ Total                                              3923014886.595   100.0
+-----------------------------------------------------------------------------
+
+
+      R E A L   C Y C L E   A N D   T I M E   A C C O U N T I N G
+
+On 1 MPI rank, each using 16 OpenMP threads
+
+ Activity:              Num   Num      Call    Wall time         Giga-Cycles
+                        Ranks Threads  Count      (s)         total sum    %
+--------------------------------------------------------------------------------
+ Neighbor search           1   16       2001      10.470        519.293   6.3
+ Launch PP GPU ops.        1   16     398001       3.656        181.360   2.2
+ Force                     1   16     200001       0.263         13.024   0.2
+ PME GPU mesh              1   16     200001       4.246        210.617   2.6
+ Wait Bonded GPU           1   16       2001       0.005          0.247   0.0
+ Wait GPU NB local         1   16     200001       3.009        149.238   1.8
+ Wait GPU state copy       1   16      50003     139.191       6903.859  84.1
+ NB X/F buffer ops.        1   16       2001       0.170          8.435   0.1
+ Write traj.               1   16        201       1.121         55.611   0.7
+ Constraints               1   16          2       0.000          0.014   0.0
+ GPU constr. setup         1   16          1       0.001          0.069   0.0
+ Kinetic energy            1   16      40001       2.357        116.884   1.4
+ Rest                                              0.943         46.788   0.6
+--------------------------------------------------------------------------------
+ Total                                           165.432       8205.438 100.0
+--------------------------------------------------------------------------------
+ Breakdown of PME mesh activities
+--------------------------------------------------------------------------------
+ Wait PME GPU gather       1   16     200001       0.360         17.840   0.2
+ Reduce GPU PME F          1   16     200001       0.058          2.866   0.0
+ Launch PME GPU ops.       1   16    1600015       3.614        179.250   2.2
+--------------------------------------------------------------------------------
+
+               Core t (s)   Wall t (s)        (%)
+       Time:     2646.513      165.432     1599.8
+                 (ns/day)    (hour/ns)
+Performance:      208.909        0.115
+Finished mdrun on rank 0 Tue May 12 04:51:53 2026
+

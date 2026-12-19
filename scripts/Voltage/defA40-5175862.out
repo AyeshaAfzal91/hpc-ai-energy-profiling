@@ -1,0 +1,66 @@
+### Starting TaskPrologue of job 5175862 on a0429 at Fri Dec 11 08:32:08 PM CET 2026
+Running on cores 96-111 with governor schedutil
+Fri Dec 11 20:32:08 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     On  |   00000000:E1:00.0 Off |                  Off |
+|  0%   32C    P8             22W /  300W |       0MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+### Finished TaskPrologue
+
+>>> 20:32:10 setting=default benchmark=PI_large_test variant=graph0 gpu_id=0
+Performance:      110.958        0.216
+>>> 20:37:28 setting=default benchmark=rnanvt variant=graph0 gpu_id=0
+Performance:      658.711        0.036
+>>> 20:42:38 setting=default benchmark=eag1 variant=graph0 gpu_id=0
+Performance:       32.692        0.734
+>>> 20:47:50 setting=default benchmark=2md_start0 variant=graph0 gpu_id=0
+Performance:      241.496        0.099
+>>> 20:53:07 setting=default benchmark=FL_md1_berendsen variant=graph0 gpu_id=0
+Performance:      225.983        0.106
+>>> 20:58:17 setting=default benchmark=stmv_pme_nvt variant=graph0 gpu_id=0
+Performance:       18.110        1.325
+End: Fri Dec 11 09:03:33 PM CET 2026 / 1797019413
+=== JOB_STATISTICS ===
+=== current date     : Fri Dec 11 21:03:46 CET 2026
+= Job-ID             : 5175862 on alex
+= Job-Name           : defA40
+= Job-Command        : /home/hpc/ihpc/ihpc161h/Markus-BA-Thesis/gpu-campaign-min/run_gromacs_default_A40.sh
+= Initial workdir    : /home/hpc/ihpc/ihpc161h/Markus-BA-Thesis/gpu-campaign-min
+= Queue/Partition    : a40
+= Slurm account      : ihpc with QOS=normal
+= Requested resources:  for 02:00:00
+= Elapsed runtime    : 00:31:59
+= Total RAM usage    : 1.5 GiB of assigned  GiB (%)
+= Node list          : a0429
+= Subm/Elig/Start/End: 2026-12-11T20:31:18 / 2026-12-11T20:31:18 / 2026-12-11T20:31:45 / 2026-12-11T21:03:44
+======================
+=== Quota infos ======
+    Path                 Used     SoftQ    HardQ    Gracetime  Filec    FileQ    FiHaQ    FileGrace    
+    /home/woody             0.0K  1000.0G  1500.0G        N/A       1    5,000K   7,500K        N/A    
+    /home/hpc              51.5G   104.9G   209.7G        N/A      76K     300K     400K        N/A    
+    /home/vault             0.0K  1048.6G  2097.2G        N/A       1      200K     400K        N/A    
+    /lustre                 4.0K     0.0K     0.0K        N/A       1       80K     250K        N/A    
+======================
+=== GPU utilization ==
+gpu_name, gpu_bus_id, pid, gpu_utilization [%], mem_utilization [%], max_memory_usage [MiB], time [ms]
+NVIDIA A40, 00000000:E1:00.0, 113941, 81 %, 12 %, 370 MiB, 305556 ms
+NVIDIA A40, 00000000:E1:00.0, 123844, 83 %, 4 %, 294 MiB, 297361 ms
+NVIDIA A40, 00000000:E1:00.0, 135425, 86 %, 28 %, 566 MiB, 299694 ms
+NVIDIA A40, 00000000:E1:00.0, 147132, 82 %, 8 %, 320 MiB, 304533 ms
+NVIDIA A40, 00000000:E1:00.0, 163605, 66 %, 5 %, 290 MiB, 296884 ms
+NVIDIA A40, 00000000:E1:00.0, 172876, 88 %, 34 %, 760 MiB, 302957 ms

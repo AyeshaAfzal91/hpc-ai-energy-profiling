@@ -1,0 +1,835 @@
+### This is /var/tmp/slurmd_spool/job140863/slurm_script
+#!/bin/bash -l
+#SBATCH --job-name=bench-freq-firestarter
+#SBATCH --nodes=1
+#SBATCH --nodelist=aquavan1
+#SBATCH --reservation=power-bench-ihpc161h
+#SBATCH --time=24:00:00
+#SBATCH --output=freq_%j.out
+#SBATCH --error=freq_%j.err
+
+if [ $# -ne 4 ]; then
+    echo "Usage: ${0} [result-dir] [freq-start] [freq-end] [freq-step]"
+    exit 1
+fi
+
+## 1. Try to get the GPUs from AMD's native environment variable first
+#if [ -n "$ROCR_VISIBLE_DEVICES" ]; then
+#    RAW_GPUS=$ROCR_VISIBLE_DEVICES
+#elif [ -n "$HIP_VISIBLE_DEVICES" ]; then
+#    RAW_GPUS=$HIP_VISIBLE_DEVICES
+#elif [ -n "$SLURM_JOB_GPUS" ]; then
+#    RAW_GPUS=$SLURM_JOB_GPUS
+#else
+#    # Fallback: If SLURM didn't set ANY variables, query amd-smi directly 
+#    # to find all available GPU IDs on this node.
+#    RAW_GPUS=$(amd-smi static --csv | awk -F',' 'NR>1 {print $1}' | tr '\n' ',' | sed 's/,$//')
+#    
+#    # If even that fails, default to GPU 0
+#    if [ -z "$RAW_GPUS" ]; then
+#        RAW_GPUS="0"
+#    fi
+#fi
+#
+## 2. Convert commas to spaces so amd-smi monitor can read it (e.g., "0,1" becomes "0 1")
+#export MY_GPU="${RAW_GPUS//,/ }"
+
+# 1. We already set this in your script
+export MY_GPU="0"
+
+# 2. Hide all other GPUs from any application launched after this line
+export ROCR_VISIBLE_DEVICES=$MY_GPU
+export HIP_VISIBLE_DEVICES=$MY_GPU
+
+function reset_clocks() {
+    echo "Resetting clocks..."
+    # AMD equivalent of nvidia-smi -rgc
+    sudo amd-smi reset -g $MY_GPU --perf-determinism
+    echo "Done!"
+}
+
+# Trap termination signals to ensure clocks always reset if the script is killed
+trap 'reset_clocks' 15
+
+RESULT_DIR="$(readlink -f "${1}")"
+#rm -fr "${RESULT_DIR}"
+mkdir -p "${RESULT_DIR}"
+
+FREQ_START="${2}"
+FREQ_END="${3}"
+FREQ_STEP="${4}"
+
+LOG_FILE="${RESULT_DIR}/firestarter-bench-$(date +%Y%m%d)-$(hostname -s).$$.log"
+echo "Saving bench log also to log file ..."
+echo "Please be patient ..."
+exec > >( tee "${LOG_FILE}" ) 2>&1
+
+# save script for reference :)
+echo "### This is ${0}"
+cat "${0}"
+
+echo "Start: $(date)  / $(date +%s)"
+echo "########################################"
+
+# Point this to the HIP binary you compiled earlier!
+BINARY="$HOME/FIRESTARTER/build/src/FIRESTARTER_HIP"
+
+# Load AMD Environment
+module purge
+module load rocm/default
+
+export ROCR_VISIBLE_DEVICES=0
+
+#for ((FREQ=FREQ_START; FREQ<=FREQ_END; FREQ+=FREQ_STEP)); do
+#    if (( FREQ > FREQ_END )); then
+#        FREQ=${FREQ_END}
+#    fi
+#    
+#    GPU_GRAPHICS_CLOCK="${FREQ}"
+#
+#    # === SET GPU CLOCKS ===  
+#    echo "SETTING GPU CLOCKS TO GRAPHICS=${GPU_GRAPHICS_CLOCK} MHz"
+#    # AMD equivalent of locking clocks for reproducible benchmarking
+#    sudo amd-smi set -g $MY_GPU --perf-determinism "${GPU_GRAPHICS_CLOCK}"
+#
+#    SUB_RESULT_DIR="${RESULT_DIR}/${GPU_GRAPHICS_CLOCK}"
+#    mkdir -p "${SUB_RESULT_DIR}"
+#
+#    AMDSMI_LOG_FILE="${SUB_RESULT_DIR}/${GPU_GRAPHICS_CLOCK}_powerlog.csv"
+#    FSLOG_FILE="${SUB_RESULT_DIR}/${GPU_GRAPHICS_CLOCK}_pid-$$.fsout"
+#
+#    echo "AMD-SMI Log: ${AMDSMI_LOG_FILE}"
+#    echo "FIRESTARTER Log: ${FSLOG_FILE}"
+#
+#    # Start telemetry in the background (0.1s = 100ms)
+#    amd-smi monitor -g $MY_GPU -w 1 --csv > "${AMDSMI_LOG_FILE}" & 
+#    POWER_PID=$!
+#    
+#    # Run FIRESTARTER in the foreground for exactly 60 seconds
+#    "${BINARY}" -n 1 -l 1 -t 60 --period 1000000 > "${FSLOG_FILE}"
+#    
+#    # When FIRESTARTER finishes its 60 seconds, kill the telemetry
+#    kill "${POWER_PID}"
+#
+#    echo "End: $(date)  / $(date +%s)"
+#done
+
+for ((FREQ=FREQ_START; FREQ<=FREQ_END; FREQ+=FREQ_STEP)); do
+    if (( FREQ > FREQ_END )); then
+        FREQ=${FREQ_END}
+    fi
+    
+    GPU_GRAPHICS_CLOCK="${FREQ}"
+
+    # === SET GPU CLOCKS ===  
+    echo "SETTING GPU CLOCKS TO GRAPHICS=${GPU_GRAPHICS_CLOCK} MHz"
+    sudo amd-smi set --perf-determinism "${GPU_GRAPHICS_CLOCK}"
+
+    SUB_RESULT_DIR="${RESULT_DIR}/${GPU_GRAPHICS_CLOCK}"
+    mkdir -p "${SUB_RESULT_DIR}"
+
+    AMDSMI_LOG_FILE="${SUB_RESULT_DIR}/${GPU_GRAPHICS_CLOCK}_powerlog.csv"
+    FSLOG_FILE="${SUB_RESULT_DIR}/${GPU_GRAPHICS_CLOCK}_pid-$$.fsout"
+
+    echo "AMD-SMI Log: ${AMDSMI_LOG_FILE}"
+    echo "FIRESTARTER Log: ${FSLOG_FILE}"
+    
+    # 1. Write the CSV header ONCE
+    echo "Timestamp,GPU0,GPU1,GPU2,GPU3,GPU4,GPU5,GPU6,GPU7" > "${AMDSMI_LOG_FILE}"
+
+    # 2. Run FIRESTARTER for 150 seconds in the background
+    "${BINARY}" -g 1 -n 1 -l 1 -t 120 --report --period 1000000 > "${FSLOG_FILE}" &
+    FS_PID=$!
+    
+    # 3. Log the power using rocm-smi every 5 seconds WHILE Firestarter is running
+    while kill -0 $FS_PID 2>/dev/null; do
+        # Get the current UNIX timestamp
+        TS=$(date +%s)
+        
+        # Grab the Package Power in Watts for all GPUs, extract numbers, and comma-separate them
+        POWERS=$(rocm-smi --showpower | grep "Package Power" | awk '{print $NF}' | paste -sd "," -)
+        
+        # Write to the CSV
+        echo "$TS,$POWERS" >> "${AMDSMI_LOG_FILE}"
+        
+        sleep 1
+    done
+
+    # 4. Wait for the background process to cleanly finish
+    wait $FS_PID
+
+    echo "End: $(date)  / $(date +%s)"
+done
+reset_clocks
+curl -H "Content-Type: application/json" \
+     -d '{"content": " <@411136169829597185> **FIRESTARTER Sweep Complete on aquavan1!**"}' \
+     "https://discord.com/api/webhooks/1523975303553093724/m8Sh1dJiPnDjsFj_p4c-YCDHfrtr2Ya3V-Mz-yLjb5DTcFmYq9X1JTh5TWhH5zBZgYis"
+Start: Tue Jul  7 20:53:37 UTC 2026  / 1783457617
+########################################
+SETTING GPU CLOCKS TO GRAPHICS=500 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 500 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 500 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 500 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 500 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 500 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 500 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 500 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 500 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/500/500_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/500/500_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 20:56:25 UTC 2026  / 1783457785
+SETTING GPU CLOCKS TO GRAPHICS=575 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 575 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 575 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 575 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 575 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 575 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 575 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 575 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 575 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/575/575_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/575/575_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 20:58:52 UTC 2026  / 1783457932
+SETTING GPU CLOCKS TO GRAPHICS=650 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 650 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 650 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 650 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 650 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 650 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 650 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 650 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 650 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/650/650_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/650/650_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:01:05 UTC 2026  / 1783458065
+SETTING GPU CLOCKS TO GRAPHICS=725 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 725 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 725 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 725 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 725 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 725 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 725 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 725 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 725 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/725/725_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/725/725_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:04:00 UTC 2026  / 1783458240
+SETTING GPU CLOCKS TO GRAPHICS=800 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 800 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 800 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 800 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 800 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 800 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 800 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 800 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 800 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/800/800_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/800/800_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:06:39 UTC 2026  / 1783458399
+SETTING GPU CLOCKS TO GRAPHICS=875 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 875 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 875 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 875 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 875 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 875 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 875 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 875 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 875 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/875/875_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/875/875_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:09:06 UTC 2026  / 1783458546
+SETTING GPU CLOCKS TO GRAPHICS=950 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 950 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 950 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 950 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 950 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 950 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 950 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 950 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 950 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/950/950_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/950/950_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:11:22 UTC 2026  / 1783458682
+SETTING GPU CLOCKS TO GRAPHICS=1025 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1025 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1025 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1025 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1025 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1025 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1025 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1025 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1025 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1025/1025_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1025/1025_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:13:28 UTC 2026  / 1783458808
+SETTING GPU CLOCKS TO GRAPHICS=1100 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1100 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1100 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1100 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1100 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1100 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1100 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1100 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1100 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1100/1100_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1100/1100_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:16:08 UTC 2026  / 1783458968
+SETTING GPU CLOCKS TO GRAPHICS=1175 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1175 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1175 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1175 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1175 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1175 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1175 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1175 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1175 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1175/1175_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1175/1175_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:18:50 UTC 2026  / 1783459130
+SETTING GPU CLOCKS TO GRAPHICS=1250 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1250 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1250 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1250 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1250 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1250 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1250 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1250 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1250 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1250/1250_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1250/1250_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:21:31 UTC 2026  / 1783459291
+SETTING GPU CLOCKS TO GRAPHICS=1325 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1325 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1325 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1325 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1325 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1325 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1325 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1325 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1325 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1325/1325_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1325/1325_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:24:13 UTC 2026  / 1783459453
+SETTING GPU CLOCKS TO GRAPHICS=1400 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1400 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1400 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1400 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1400 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1400 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1400 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1400 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1400 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1400/1400_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1400/1400_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:26:53 UTC 2026  / 1783459613
+SETTING GPU CLOCKS TO GRAPHICS=1475 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1475 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1475 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1475 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1475 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1475 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1475 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1475 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1475 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1475/1475_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1475/1475_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:29:35 UTC 2026  / 1783459775
+SETTING GPU CLOCKS TO GRAPHICS=1550 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1550 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1550 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1550 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1550 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1550 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1550 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1550 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1550 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1550/1550_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1550/1550_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:32:16 UTC 2026  / 1783459936
+SETTING GPU CLOCKS TO GRAPHICS=1625 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1625 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1625 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1625 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1625 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1625 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1625 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1625 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1625 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1625/1625_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1625/1625_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:34:56 UTC 2026  / 1783460096
+SETTING GPU CLOCKS TO GRAPHICS=1700 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1700 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1700 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1700 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1700 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1700 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1700 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1700 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1700 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1700/1700_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1700/1700_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:37:38 UTC 2026  / 1783460258
+SETTING GPU CLOCKS TO GRAPHICS=1775 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1775 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1775 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1775 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1775 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1775 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1775 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1775 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1775 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1775/1775_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1775/1775_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:40:19 UTC 2026  / 1783460419
+SETTING GPU CLOCKS TO GRAPHICS=1850 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1850 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1850 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1850 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1850 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1850 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1850 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1850 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1850 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1850/1850_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1850/1850_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:42:58 UTC 2026  / 1783460578
+SETTING GPU CLOCKS TO GRAPHICS=1925 MHz
+GPU: 0
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1925 MHz
+
+GPU: 1
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1925 MHz
+
+GPU: 2
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1925 MHz
+
+GPU: 3
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1925 MHz
+
+GPU: 4
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1925 MHz
+
+GPU: 5
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1925 MHz
+
+GPU: 6
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1925 MHz
+
+GPU: 7
+    PERFDETERMINISM: Successfully enabled performance determinism and set GFX clock frequency to 1925 MHz
+
+
+AMD-SMI Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1925/1925_powerlog.csv
+FIRESTARTER Log: /home/hpc/ihpc/ihpc161h/FIRESTARTER/results24/1925/1925_pid-259287.fsout
+Warning: AMD Family 25, Model 17, Stepping 1 is not supported by this version of FIRESTARTER!
+Check project website for updates.
+Warning: Using function FUNC_SKL_XEONEP_AVX512_1T as fallback.
+You can use the parameter --function to try other functions.
+End: Tue Jul  7 21:45:38 UTC 2026  / 1783460738
+Resetting clocks...
+sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper
+sudo: a password is required
+Done!
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    81    0     0  100    81      0    249 --:--:-- --:--:-- --:--:--   250

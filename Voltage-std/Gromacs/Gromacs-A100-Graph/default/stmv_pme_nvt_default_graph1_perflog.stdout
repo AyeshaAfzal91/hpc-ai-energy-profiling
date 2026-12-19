@@ -1,0 +1,44 @@
+                      :-) GROMACS - gmx mdrun, 2024.6 (-:
+
+Executable:   /apps/SPACK/1.1.1-alex/opt/spack/linux-almalinux9-zen3/gcc-11.5.0/gromacs-2024.6-zj3ygsfirx5adxtigcim7thhfpc3yk4x/bin/gmx
+Data prefix:  /apps/SPACK/1.1.1-alex/opt/spack/linux-almalinux9-zen3/gcc-11.5.0/gromacs-2024.6-zj3ygsfirx5adxtigcim7thhfpc3yk4x
+Working dir:  /home/hpc/ihpc/ihpc161h/GROMACS-BAthesis/runs/defA100-graph/default
+Command line:
+  gmx mdrun -nsteps -1 -maxh 0.083 -resethway -noconfout -ntomp 16 -bonded gpu -update gpu -pme gpu -nb gpu -ntmpi 1 -pin on -pinstride 1 -s /home/hpc/ihpc/ihpc161h/GROMACS-BAthesis/inputs/stmv_pme_nvt.tpr -deffnm stmv_pme_nvt_default_graph1_perflog -g stmv_pme_nvt_default_graph1_perflog.log -gpu_id 0
+
+Reading file /home/hpc/ihpc/ihpc161h/GROMACS-BAthesis/inputs/stmv_pme_nvt.tpr, VERSION 2019.5 (single precision)
+Note: file tpx version 116, software tpx version 134
+GMX_CUDA_GRAPH environment variable is detected. The experimental CUDA Graphs feature will be used if run conditions allow.
+
+This run uses the 'GPU buffer ops' feature, enabled by the GMX_USE_GPU_BUFFER_OPS environment variable.
+
+Overriding nsteps with value passed on the command line: -1 steps
+Changing nstlist from 10 to 100, rlist from 1.2 to 1.339
+
+
+1 GPU selected for this run.
+Mapping of GPU IDs to the 2 GPU tasks in the 1 rank on this node:
+  PP:0,PME:0
+PP tasks will do (non-perturbed) short-ranged and most bonded interactions on the GPU
+PP task will update and constrain coordinates on the GPU
+PME tasks will do all aspects on the GPU
+CUDA Graphs will be used, provided there are no CPU force computations.
+Using 1 MPI thread
+Using 16 OpenMP threads 
+
+
+Overriding thread affinity set outside gmx mdrun
+starting mdrun 'ConvertedSystem'
+-1 steps, infinite ps.
+
+step 18241: resetting all time and cycle counters
+
+Step 36600: Run time exceeded 0.082 hours, will terminate the run within 100 steps
+
+               Core t (s)   Wall t (s)        (%)
+       Time:     2381.633      148.862     1599.9
+                 (ns/day)    (hour/ns)
+Performance:       21.428        1.120
+
+GROMACS reminds you: "Research ! A mere excuse for idleness; it has never achieved, and will never achieve any results of the slightest value." (Benjamin Jowett, British theologian, 1817-93)
+

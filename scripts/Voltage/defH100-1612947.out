@@ -1,0 +1,63 @@
+### Starting TaskPrologue of job 1612947 on h14-12 at Fri Dec 11 09:42:36 PM CET 2026
+Running on cores 32-63 with governor performance
+Fri Dec 11 21:42:36 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.13             Driver Version: 595.112.13     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100                    On  |   00000000:26:00.0 Off |                    0 |
+| N/A   40C    P0             68W /  500W |       0MiB /  95830MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+### Finished TaskPrologue
+
+>>> 21:42:38 setting=default benchmark=PI_large_test variant=graph0 gpu_id=0
+Performance:      228.078        0.105
+>>> 21:47:52 setting=default benchmark=rnanvt variant=graph0 gpu_id=0
+Performance:     1172.178        0.020
+>>> 21:53:02 setting=default benchmark=eag1 variant=graph0 gpu_id=0
+Performance:       71.119        0.337
+>>> 21:58:13 setting=default benchmark=2md_start0 variant=graph0 gpu_id=0
+Performance:      449.283        0.053
+>>> 22:03:26 setting=default benchmark=FL_md1_berendsen variant=graph0 gpu_id=0
+Performance:      414.156        0.058
+>>> 22:08:36 setting=default benchmark=stmv_pme_nvt variant=graph0 gpu_id=0
+Performance:       41.839        0.574
+End: Fri Dec 11 10:13:49 PM CET 2026 / 1797023629
+=== JOB_STATISTICS ===
+=== current date     : Fri Dec 11 22:13:51 CET 2026
+= Job-ID             : 1612947 on helma
+= Job-Name           : defH100
+= Job-Command        : /home/hpc/ihpc/ihpc161h/Markus-BA-Thesis/gpu-campaign-min/run_gromacs_default_H100.sh
+= Initial workdir    : /home/hpc/ihpc/ihpc161h/Markus-BA-Thesis/gpu-campaign-min
+= Queue/Partition    : preempt
+= Slurm account      : ihpc with QOS=normal
+= Requested resources: cpu=32,mem=175G,node=1,billing=32,gres/gpu=1,gres/gpu:h100=1 for 02:00:00
+= Elapsed runtime    : 00:31:16
+= Total RAM usage    : 1.5 GiB of assigned 175 GiB (0.9%)
+= Node list          : h14-12
+= Subm/Elig/Start/End: 2026-12-11T21:42:33 / 2026-12-11T21:42:33 / 2026-12-11T21:42:34 / 2026-12-11T22:13:50
+======================
+=== Quota infos ======
+    Path                 Used     SoftQ    HardQ    Gracetime  Filec    FileQ    FiHaQ    FileGrace    
+    /home/hpc              52.0G   104.9G   209.7G        N/A      77K     300K     400K        N/A    
+======================
+=== GPU utilization ==
+gpu_name, gpu_bus_id, pid, gpu_utilization [%], mem_utilization [%], max_memory_usage [MiB], time [ms]
+NVIDIA H100, 00000000:26:00.0, 248147, 88 %, 1 %, 638 MiB, 302021 ms
+NVIDIA H100, 00000000:26:00.0, 259417, 89 %, 0 %, 552 MiB, 297834 ms
+NVIDIA H100, 00000000:26:00.0, 270671, 89 %, 6 %, 842 MiB, 298846 ms
+NVIDIA H100, 00000000:26:00.0, 281887, 89 %, 0 %, 580 MiB, 301363 ms
+NVIDIA H100, 00000000:26:00.0, 293100, 76 %, 0 %, 550 MiB, 297722 ms
+NVIDIA H100, 00000000:26:00.0, 304402, 89 %, 9 %, 1052 MiB, 300865 ms

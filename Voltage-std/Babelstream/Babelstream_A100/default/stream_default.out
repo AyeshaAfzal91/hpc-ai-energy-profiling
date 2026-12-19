@@ -1,0 +1,17 @@
+BabelStream
+Version: 5.0
+Implementation: CUDA
+Running  Classic kernels 100 times in  Classic order 
+Number of elements: 536870912
+Precision: double
+Array size: 4295.0 MB
+Total size: 12884.9 MB
+Using CUDA device NVIDIA A100-SXM4-40GB
+Driver: 13050
+Memory: DEFAULT
+Function    MB/s        Min (sec)   Max         Average     
+Copy        1388568.261 0.00619     0.00631     0.00619     
+Mul         1385780.205 0.00620     0.00624     0.00620     
+Add         1397889.132 0.00922     0.00959     0.00946     
+Triad       1398824.272 0.00921     0.00950     0.00946     
+Dot         1443341.540 0.00595     0.00607     0.00598     

@@ -1,0 +1,69 @@
+#!/bin/bash -l
+#SBATCH --job-name=defMI300X
+#SBATCH --nodes=1
+#SBATCH --nodelist=aquavan1
+#####SBATCH --gres=gpu:mi300x:1   # ADJUST to your MI300X node
+#SBATCH --time=02:00:00
+#SBATCH --output=defMI300X-%j.out
+#SBATCH --export=ALL
+# Default-clock, default-power-limit run on MI300X: 6 benchmarks, one run each, full telemetry (no sudo needed).
+# Usage: sbatch run_gromacs_default_MI300X.sh <run-name>
+
+# === Load modules ===
+source $HOME/gromacs_hip/bin/GMXRC
+#export PATH=$HOME/gromacs_hip/bin:$PATH   # HIP build of the existing MI300X sweep
+
+# === GROMACS GPU environment settings ===
+export GMX_GPU_PME_DECOMPOSITION=1
+export GMX_USE_GPU_BUFFER_OPS=1
+export GMX_DISABLE_GPU_TIMING=1
+export GMX_ENABLE_DIRECT_GPU_COMM=1
+export GPU_ID=0 VENDOR=amd GPU=MI300X TDP=750
+
+# Fixed 5-min runs; -resethway: GROMACS times only the second half (no setup/PME tuning), the power window is matched to it
+export MAXH=0.083
+NTOMP=${SLURM_CPUS_PER_TASK:-16}
+export OPTIONS="-nsteps -1 -maxh $MAXH -resethway -noconfout -ntomp $NTOMP -bonded gpu -update gpu -pme gpu -nb gpu -ntmpi 1 -pin on -pinstride 1"
+export INPUTFILE_LOCATION="$HOME/GROMACS-BAthesis/inputs/"
+[ -z "$1" ] && { echo "usage: sbatch $0 <run-name>"; exit 1; }
+OUTROOT=$HOME/GROMACS-BAthesis/runs/$1
+SCRIPT_DIR=${SLURM_SUBMIT_DIR:-$(pwd)}; source $SCRIPT_DIR/telemetry.sh   # submit from the folder with telemetry.sh
+
+mkdir -p $OUTROOT; [ -f $OUTROOT/runlog.csv ] || echo "bench,setting,variant,t_start,t_end,rc,host" > $OUTROOT/runlog.csv
+{
+    date
+    echo "SLURM_JOB_ID=${SLURM_JOB_ID:-none} ROCR_VISIBLE_DEVICES=${ROCR_VISIBLE_DEVICES:-unset} HIP_VISIBLE_DEVICES=${HIP_VISIBLE_DEVICES:-unset} GPU_ID=$GPU_ID"
+    amd-smi version 2>/dev/null
+    amd-smi static -g $GPU_ID 2>/dev/null | grep -E "MARKET_NAME|POWER_CAP|MAX_POWER"
+    gmx --version 2>/dev/null | grep -E "GROMACS version|GPU support"
+    echo "OPTIONS=$OPTIONS"
+} >> $OUTROOT/env.txt
+
+BENCHMARKS=(2md_start0 FL_md1_berendsen PI_large_test eag1 rnanvt stmv_pme_nvt)
+SETTING=default
+VARIANTS=(graph0 graph1)   # use (graph0), (graph1), or (graph0 graph1); graph1 sets GMX_CUDA_GRAPH=1
+
+# === one run per (benchmark, variant) in randomized order (fixed seed, reproducible); finished runs are skipped on restart ===
+mapfile -t RUNS < <(for i in "${BENCHMARKS[@]}"; do for V in "${VARIANTS[@]}"; do echo "$i $V"; done; done | shuf --random-source=<(yes 20261210))
+trap "telem_stop" EXIT
+trap "exit 1" SIGINT SIGTERM
+for run in "${RUNS[@]}"; do
+    read i V <<< "$run"
+    OUTDIR=$OUTROOT/$SETTING; mkdir -p $OUTDIR; cd $OUTDIR
+    TAG=${i}_${SETTING}_${V}
+    [ -f ${TAG}.done ] && continue
+    [ -f "${INPUTFILE_LOCATION}$i.tpr" ] || { echo "ERROR: ${INPUTFILE_LOCATION}$i.tpr not found! Skipping $i."; continue; }
+    if [ "$V" = graph1 ]; then export GMX_CUDA_GRAPH=1; else unset GMX_CUDA_GRAPH; fi
+    echo ">>> $(date +%H:%M:%S) setting=$SETTING benchmark=$i variant=$V gpu_id=$GPU_ID"
+    telem_start ${TAG}
+    T0=$(date +%s.%N)
+    gmx mdrun $OPTIONS -s ${INPUTFILE_LOCATION}$i.tpr -deffnm ${TAG}_perflog -g ${TAG}_perflog.log -gpu_id 0 > ${TAG}_perflog.stdout 2>&1 < /dev/null
+    RC=$?; T1=$(date +%s.%N)
+    telem_stop
+    echo "$i,$SETTING,$V,$T0,$T1,$RC,$(hostname -s)" >> $OUTROOT/runlog.csv
+    [ $RC -eq 0 ] && touch ${TAG}.done
+    rm -f ${TAG}_perflog.{trr,xtc,edr,cpt,gro} ${TAG}_perflog_prev.cpt
+    grep -m1 "Performance:" ${TAG}_perflog.log
+    sleep 10
+done
+echo "End: $(date) / $(date +%s)"

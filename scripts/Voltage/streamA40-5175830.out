@@ -1,0 +1,50 @@
+### Starting TaskPrologue of job 5175830 on a0422 at Fri Dec 11 08:14:28 PM CET 2026
+Running on cores 32-47 with governor schedutil
+Fri Dec 11 20:14:28 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     On  |   00000000:61:00.0 Off |                  Off |
+|  0%   32C    P8             14W /  300W |       0MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+### Finished TaskPrologue
+
+PREFLIGHT: 'sudo -n nvidia-smi --reset-gpu-clocks' refused
+PREFLIGHT: 'sudo -n nvidia-smi --power-limit=300' refused
+PREFLIGHT: nvidia-gpu-sensors failed, no voltage log
+=== JOB_STATISTICS ===
+=== current date     : Fri Dec 11 20:14:29 CET 2026
+= Job-ID             : 5175830 on alex
+= Job-Name           : streamA40
+= Job-Command        : /home/hpc/ihpc/ihpc161h/Markus-BA-Thesis/gpu-campaign-min/run_stream_A40.sh
+= Initial workdir    : /home/hpc/ihpc/ihpc161h/Markus-BA-Thesis/gpu-campaign-min
+= Queue/Partition    : a40
+= Slurm account      : ihpc with QOS=normal
+= Requested resources:  for 04:00:00
+= Elapsed runtime    : 00:00:01
+= Total RAM usage    : 0.1 GiB of assigned  GiB (%)
+= Node list          : a0422
+= Subm/Elig/Start/End: 2026-12-11T19:30:36 / 2026-12-11T19:30:36 / 2026-12-11T20:14:27 / 2026-12-11T20:14:28
+======================
+=== Quota infos ======
+    Path                 Used     SoftQ    HardQ    Gracetime  Filec    FileQ    FiHaQ    FileGrace    
+    /home/woody             0.0K  1000.0G  1500.0G        N/A       1    5,000K   7,500K        N/A    
+    /home/hpc              51.5G   104.9G   209.7G        N/A      76K     300K     400K        N/A    
+    /home/vault             0.0K  1048.6G  2097.2G        N/A       1      200K     400K        N/A    
+    /lustre                 4.0K     0.0K     0.0K        N/A       1       80K     250K        N/A    
+======================
+=== GPU utilization ==
+gpu_name, gpu_bus_id, pid, gpu_utilization [%], mem_utilization [%], max_memory_usage [MiB], time [ms]

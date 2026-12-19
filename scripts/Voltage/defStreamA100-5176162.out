@@ -1,0 +1,57 @@
+### Starting TaskPrologue of job 5176162 on a0905 at Sat Dec 12 12:04:39 AM CET 2026
+Running on cores 0-15 with governor schedutil
+Sat Dec 12 00:04:39 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:4F:00.0 Off |                    0 |
+| N/A   43C    P0             59W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+### Finished TaskPrologue
+
+>>> 00:04:40 setting=default bin=/home/hpc/ihpc/ihpc161h/BabelStream/build-a100/cuda-stream arraysize=536870912 numtimes=100 gpu_id=0
+Exit code: 0
+Copy        1388764.918 0.00619     0.00622     0.00619     
+Mul         1386043.611 0.00620     0.00622     0.00620     
+Add         1397683.666 0.00922     0.01068     0.00948     
+Triad       1398015.019 0.00922     0.00955     0.00946     
+Dot         1441575.728 0.00596     0.00611     0.00598     
+End: Sat Dec 12 12:04:51 AM CET 2026 / 1797030291
+=== JOB_STATISTICS ===
+=== current date     : Sat Dec 12 00:04:53 CET 2026
+= Job-ID             : 5176162 on alex
+= Job-Name           : defStreamA100
+= Job-Command        : /home/hpc/ihpc/ihpc161h/Markus-BA-Thesis/gpu-campaign-min/run_stream_default_A100.sh
+= Initial workdir    : /home/hpc/ihpc/ihpc161h/Markus-BA-Thesis/gpu-campaign-min
+= Queue/Partition    : a100
+= Slurm account      : ihpc with QOS=normal
+= Features           : a100_40
+= Requested resources:  for 00:30:00
+= Elapsed runtime    : 00:00:26
+= Total RAM usage    : 12.2 GiB of assigned  GiB (%)
+= Node list          : a0905
+= Subm/Elig/Start/End: 2026-12-12T00:03:55 / 2026-12-12T00:03:55 / 2026-12-12T00:04:26 / 2026-12-12T00:04:52
+======================
+=== Quota infos ======
+    Path                 Used     SoftQ    HardQ    Gracetime  Filec    FileQ    FiHaQ    FileGrace    
+    /home/woody             0.0K  1000.0G  1500.0G        N/A       1    5,000K   7,500K        N/A    
+    /home/hpc              52.1G   104.9G   209.7G        N/A      78K     300K     400K        N/A    
+    /home/vault             0.0K  1048.6G  2097.2G        N/A       1      200K     400K        N/A    
+    /lustre                 4.0K     0.0K     0.0K        N/A       1       80K     250K        N/A    
+======================
+=== GPU utilization ==
+gpu_name, gpu_bus_id, pid, gpu_utilization [%], mem_utilization [%], max_memory_usage [MiB], time [ms]
+NVIDIA A100-SXM4-40GB, 00000000:4F:00.0, 813106, 49 %, 42 %, 12704 MiB, 9034 ms

@@ -1,0 +1,53 @@
+### Starting TaskPrologue of job 1644539 on h14-09 at Mon Dec 14 04:29:32 PM CET 2026
+Running on cores 0-31 with governor performance
+Mon Dec 14 16:29:32 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.13             Driver Version: 595.112.13     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100                    On  |   00000000:06:00.0 Off |                    0 |
+| N/A   42C    P0             72W /  500W |       0MiB /  95830MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+### Finished TaskPrologue
+
+>>> 16:29:32 setting=default bin=/home/hpc/ihpc/ihpc161h/BabelStream/build-h100/cuda-stream arraysize=536870912 numtimes=100 gpu_id=0
+Exit code: 0
+Copy        2036285.169 0.00422     0.00423     0.00422     
+Mul         2027690.722 0.00424     0.00425     0.00424     
+Add         2185871.189 0.00589     0.00592     0.00591     
+Triad       2189909.495 0.00588     0.00590     0.00589     
+Dot         2262734.324 0.00380     0.00382     0.00381     
+End: Mon Dec 14 04:29:41 PM CET 2026 / 1797262181
+=== JOB_STATISTICS ===
+=== current date     : Mon Dec 14 16:29:42 CET 2026
+= Job-ID             : 1644539 on helma
+= Job-Name           : defStreamH100
+= Job-Command        : /home/hpc/ihpc/ihpc161h/Markus-BA-Thesis/gpu-campaign-min/run_stream_default_H100.sh
+= Initial workdir    : /home/hpc/ihpc/ihpc161h/Markus-BA-Thesis/gpu-campaign-min
+= Queue/Partition    : preempt
+= Slurm account      : ihpc with QOS=normal
+= Requested resources: cpu=32,mem=175G,node=1,billing=32,gres/gpu=1,gres/gpu:h100=1 for 00:30:00
+= Elapsed runtime    : 00:00:14
+= Total RAM usage    : 12.1 GiB of assigned 175 GiB (6.9%)
+= Node list          : h14-09
+= Subm/Elig/Start/End: 2026-12-14T16:29:25 / 2026-12-14T16:29:25 / 2026-12-14T16:29:28 / 2026-12-14T16:29:42
+======================
+=== Quota infos ======
+    Path                 Used     SoftQ    HardQ    Gracetime  Filec    FileQ    FiHaQ    FileGrace    
+    /home/hpc              52.6G   104.9G   209.7G        N/A      79K     300K     400K        N/A    
+======================
+=== GPU utilization ==
+gpu_name, gpu_bus_id, pid, gpu_utilization [%], mem_utilization [%], max_memory_usage [MiB], time [ms]
+NVIDIA H100, 00000000:06:00.0, 665289, 38 %, 35 %, 12806 MiB, 7072 ms

@@ -1,0 +1,802 @@
+
+          -------------------------------------------------------
+          Amber 24 PMEMD                              2024
+          -------------------------------------------------------
+
+| PMEMD implementation of SANDER, Release 24
+
+|  Compiled date/time: Thu Nov  7 09:51:41 2024
+| Run on 05/12/2026 at 22:15:16
+
+|   Executable path: pmemd.cuda
+| Working directory: /home/hpc/ihpc/ihpc161h/AMBER
+|          Hostname: h21-01
+
+  [-O]verwriting output
+
+File Assignments:
+|   MDIN: PME/STMV_production_NPT_4fs/mdin.GPU                                  
+|  MDOUT: H200-cap202/200/STMV_NPT_H200-cap202.188376.mdout                     
+| INPCRD: PME/Coordinates/STMV.inpcrd                                           
+|   PARM: PME/Topologies/STMV.prmtop                                            
+| RESTRT: restrt                                                                
+|   REFC: refc                                                                  
+|  MDVEL: mdvel                                                                 
+|   MDEN: mden                                                                  
+|  MDCRD: mdcrd                                                                 
+| MDINFO: mdinfo                                                                
+|  MDFRC: mdfrc                                                                 
+
+
+ Here is the input file:
+
+ Typical Production MD, NPT with Monte-Carlo Barostat,orig:nstlim=10000        
+ &cntrl                                                                        
+   ntx=5, irest=1,                                                             
+   ntc=2, ntf=2,                                                               
+   nstlim=40000,                                                               
+   ntpr=1000, ntwx=1000,                                                       
+   ntwr=10000,                                                                 
+   dt=0.004, cut=9.,                                                           
+   ntt=1, tautp=10.0,                                                          
+   temp0=300.0,                                                                
+   ntb=2, ntp=1, barostat=2,                                                   
+   ioutfm=1,                                                                   
+ &end                                                                          
+
+
+Note: ig = -1. Setting random seed to   177723 based on wallclock time in 
+      microseconds.
+| irandom = 1, using AMBER's internal random number generator (default).
+ 
+|--------------------- INFORMATION ----------------------
+| GPU (CUDA) Version of PMEMD in use: NVIDIA GPU IN USE.
+|                    Version 18.0.0
+| 
+|                      03/25/2018
+| 
+| Implementation by:
+|                    Ross C. Walker     (SDSC)
+|                    Scott Le Grand     (nVIDIA)
+| 
+| Version 18 performance extensions by:
+|                    David Cerutti     (Rutgers)
+| 
+| Precision model in use:
+|      [SPFP] - Single Precision Forces, 64-bit Fixed Point
+|               Accumulation. (Default)
+| 
+|--------------------------------------------------------
+ 
+|----------------- CITATION INFORMATION -----------------
+|
+|    When publishing work that utilized the CUDA version
+|    of AMBER, please cite the following in addition to
+|    the regular AMBER citations:
+|
+|  - Romelia Salomon-Ferrer; Andreas W. Goetz; Duncan
+|    Poole; Scott Le Grand; Ross C. Walker "Routine
+|    microsecond molecular dynamics simulations with
+|    AMBER - Part II: Particle Mesh Ewald", J. Chem.
+|    Theory Comput., 2013, 9 (9), pp3878-3888,
+|    DOI: 10.1021/ct400314y.
+|
+|  - Andreas W. Goetz; Mark J. Williamson; Dong Xu;
+|    Duncan Poole; Scott Le Grand; Ross C. Walker
+|    "Routine microsecond molecular dynamics simulations
+|    with AMBER - Part I: Generalized Born", J. Chem.
+|    Theory Comput., 2012, 8 (5), pp1542-1555.
+|
+|  - Scott Le Grand; Andreas W. Goetz; Ross C. Walker
+|    "SPFP: Speed without compromise - a mixed precision
+|    model for GPU accelerated molecular dynamics
+|    simulations.", Comp. Phys. Comm., 2013, 184
+|    pp374-380, DOI: 10.1016/j.cpc.2012.09.022
+|
+|--------------------------------------------------------
+ 
+|------------------- GPU DEVICE INFO --------------------
+|
+|            CUDA_VISIBLE_DEVICES: 0
+|   CUDA Capable Devices Detected:      1
+|           CUDA Device ID in use:      0
+|                CUDA Device Name: NVIDIA H200
+|     CUDA Device Global Mem Size: 143426 MB
+| CUDA Device Num Multiprocessors:    132
+|           CUDA Device Core Freq:   1.98 GHz
+|
+|--------------------------------------------------------
+ 
+ 
+| Conditional Compilation Defines Used:
+| PUBFFT
+| BINTRAJ
+| CUDA
+| EMIL
+
+| Largest sphere to fit in unit cell has radius =   110.586
+
+| New format PARM file being parsed.
+| Version =    1.000 Date = 11/05/15 Time = 13:28:17
+
+| Note: 1-4 EEL scale factors are being read from the topology file.
+
+| Note: 1-4 VDW scale factors are being read from the topology file.
+| Duplicated    0 dihedrals
+
+| Duplicated    0 dihedrals
+
+--------------------------------------------------------------------------------
+   1.  RESOURCE   USE: 
+--------------------------------------------------------------------------------
+
+ getting new box info from bottom of inpcrd
+ NATOM  = 1067095 NTYPES =      20 NBONH =  978008 MBONA  =   92394
+ NTHETH =  175615 MTHETA =  130397 NPHIH =  356285 MPHIA  =  303771
+ NHPARM =       0 NPARM  =       0 NNB   = 2120077 NRES   =  310471
+ NBONA  =   92394 NTHETA =  130397 NPHIA =  303771 NUMBND =      59
+ NUMANG =     124 NPTRA  =      61 NATYP =      37 NPHB   =       1
+ IFBOX  =       1 NMXRS  =      33 IFCAP =       0 NEXTRA =       0
+ NCOPY  =       0
+
+| Coordinate Index Table dimensions:    44   44   44
+| Direct force subcell size =     5.0266    5.0727    5.1021
+
+     BOX TYPE: RECTILINEAR
+
+--------------------------------------------------------------------------------
+   2.  CONTROL  DATA  FOR  THE  RUN
+--------------------------------------------------------------------------------
+
+                                                                                
+
+General flags:
+     imin    =       0, nmropt  =       0
+
+Nature and format of input:
+     ntx     =       5, irest   =       1, ntrx    =       1
+
+Nature and format of output:
+     ntxo    =       2, ntpr    =    1000, ntrx    =       1, ntwr    =   10000
+     iwrap   =       0, ntwx    =    1000, ntwv    =       0, ntwe    =       0
+     ioutfm  =       1, ntwprt  =       0, idecomp =       0, rbornstat=      0
+
+Potential function:
+     ntf     =       2, ntb     =       2, igb     =       0, nsnb    =      25
+     ipol    =       0, gbsa    =       0, iesp    =       0
+     dielc   =   1.00000, cut     =   9.00000, intdiel =   1.00000
+
+Frozen or restrained atoms:
+     ibelly  =       0, ntr     =       0
+
+Molecular dynamics:
+     nstlim  =     40000, nscm    =      1000, nrespa  =         1
+     t       =   0.00000, dt      =   0.00400, vlimit  =  -1.00000
+
+Berendsen (weak-coupling) temperature regulation:
+     temp0   = 300.00000, tempi   =   0.00000, tautp   =  10.00000
+
+Pressure regulation:
+     ntp     =       1
+     pres0   =   1.00000, comp    =  44.60000, taup    =   1.00000
+     Monte-Carlo Barostat:
+     mcbarint  =     100
+
+SHAKE:
+     ntc     =       2, jfastw  =       0
+     tol     =   0.00001
+
+| Intermolecular bonds treatment:
+|     no_intermolecular_bonds =       1
+
+| Energy averages sample interval:
+|     ene_avg_sampling =    1000
+
+Ewald parameters:
+     verbose =       0, ew_type =       0, nbflag  =       1, use_pme =       1
+     vdwmeth =       1, eedmeth =       1, netfrc  =       1
+     Box X =  221.172   Box Y =  223.199   Box Z =  224.493
+     Alpha =   90.000   Beta  =   90.000   Gamma =   90.000
+     NFFT1 =  224       NFFT2 =  224       NFFT3 =  240
+     Cutoff=    9.000   Tol   =0.100E-04
+     Ewald Coefficient =  0.30768
+     Interpolation order =    4
+| MONTE CARLO BAROSTAT IMPORTANT NOTE:
+|   The Monte-Carlo barostat does not require the virial to adjust the system volume.
+|   Since it is an expensive calculation, it is skipped for efficiency. A side-effect
+|   is that the reported pressure is always 0 because it is not calculated.
+
+--------------------------------------------------------------------------------
+   3.  ATOMIC COORDINATES AND VELOCITIES
+--------------------------------------------------------------------------------
+
+                                                                                
+ begin time read from input coords =  5121.003 ps
+
+ 
+ Number of triangulated 3-point waters found:   300053
+
+     Sum of charges from parm topology file =  -0.00000055
+     Forcing neutrality...
+
+| Dynamic Memory, Types Used:
+| Reals            45273810
+| Integers         50029792
+
+| Nonbonded Pairs Initial Allocation:   243297660
+
+| GPU memory information (estimate):
+| KB of GPU memory in use:   3403732
+| KB of CPU memory in use:   1614868
+
+--------------------------------------------------------------------------------
+   4.  RESULTS
+--------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000111     0.00(Removed)
+
+ NSTEP =     1000   TIME(PS) =    5125.003  TEMP(K) =   311.06  PRESS =     0.0
+ Etot   =  -2608117.1889  EKtot   =    687135.0000  EPtot      =  -3295252.1889
+ BOND   =     45340.8539  ANGLE   =    102514.8713  DIHED      =    123374.9820
+ 1-4 NB =     40363.3617  1-4 EEL =    215159.0307  VDWAALS    =    336677.3094
+ EELEC  =  -4158682.5978  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11082169.1330
+                                                    Density    =         1.0032
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =     2000   TIME(PS) =    5129.003  TEMP(K) =   309.34  PRESS =     0.0
+ Etot   =  -2616332.8459  EKtot   =    683347.3750  EPtot      =  -3299680.2209
+ BOND   =     43419.2160  ANGLE   =     98514.4494  DIHED      =    122695.4686
+ 1-4 NB =     40221.7800  1-4 EEL =    215420.9450  VDWAALS    =    335796.1474
+ EELEC  =  -4155748.2272  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11082355.9963
+                                                    Density    =         1.0032
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =     3000   TIME(PS) =    5133.003  TEMP(K) =   307.41  PRESS =     0.0
+ Etot   =  -2623154.5918  EKtot   =    679074.0000  EPtot      =  -3302228.5918
+ BOND   =     42133.3917  ANGLE   =     96364.4179  DIHED      =    122377.4288
+ 1-4 NB =     40448.6466  1-4 EEL =    215250.3969  VDWAALS    =    335490.6106
+ EELEC  =  -4154293.4844  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11083602.6420
+                                                    Density    =         1.0031
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =     4000   TIME(PS) =    5137.003  TEMP(K) =   305.92  PRESS =     0.0
+ Etot   =  -2628820.8700  EKtot   =    675788.1875  EPtot      =  -3304609.0575
+ BOND   =     41275.0996  ANGLE   =     95198.6928  DIHED      =    122038.4255
+ 1-4 NB =     40309.8991  1-4 EEL =    215471.6944  VDWAALS    =    333657.7866
+ EELEC  =  -4152560.6555  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11083602.6420
+                                                    Density    =         1.0031
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =     5000   TIME(PS) =    5141.003  TEMP(K) =   305.42  PRESS =     0.0
+ Etot   =  -2633712.1347  EKtot   =    674679.1875  EPtot      =  -3308391.3222
+ BOND   =     40488.2757  ANGLE   =     93337.2261  DIHED      =    121839.8993
+ 1-4 NB =     40202.5300  1-4 EEL =    216037.5368  VDWAALS    =    333194.8282
+ EELEC  =  -4153491.6183  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11083602.6420
+                                                    Density    =         1.0031
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =     6000   TIME(PS) =    5145.003  TEMP(K) =   304.20  PRESS =     0.0
+ Etot   =  -2637605.2628  EKtot   =    671987.7500  EPtot      =  -3309593.0128
+ BOND   =     40306.0594  ANGLE   =     93192.8277  DIHED      =    121359.7869
+ 1-4 NB =     40034.6030  1-4 EEL =    215206.8747  VDWAALS    =    336287.0292
+ EELEC  =  -4155980.1937  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11083602.6420
+                                                    Density    =         1.0031
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =     7000   TIME(PS) =    5149.003  TEMP(K) =   303.64  PRESS =     0.0
+ Etot   =  -2641042.9346  EKtot   =    670744.3125  EPtot      =  -3311787.2471
+ BOND   =     39769.3415  ANGLE   =     93019.3251  DIHED      =    121144.1804
+ 1-4 NB =     40093.2200  1-4 EEL =    215425.6096  VDWAALS    =    335754.4270
+ EELEC  =  -4156993.3507  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11083602.6420
+                                                    Density    =         1.0031
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =     8000   TIME(PS) =    5153.003  TEMP(K) =   303.15  PRESS =     0.0
+ Etot   =  -2644110.6837  EKtot   =    669661.8125  EPtot      =  -3313772.4962
+ BOND   =     39735.8961  ANGLE   =     92197.2167  DIHED      =    121292.9495
+ 1-4 NB =     39985.0881  1-4 EEL =    215288.4490  VDWAALS    =    334917.9260
+ EELEC  =  -4157190.0215  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11083602.6420
+                                                    Density    =         1.0031
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =     9000   TIME(PS) =    5157.003  TEMP(K) =   302.85  PRESS =     0.0
+ Etot   =  -2646441.8698  EKtot   =    669007.3750  EPtot      =  -3315449.2448
+ BOND   =     39524.1231  ANGLE   =     91914.9630  DIHED      =    121322.8873
+ 1-4 NB =     40026.3819  1-4 EEL =    215165.4105  VDWAALS    =    334215.6491
+ EELEC  =  -4157618.6595  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11086059.1009
+                                                    Density    =         1.0029
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    10000   TIME(PS) =    5161.003  TEMP(K) =   302.09  PRESS =     0.0
+ Etot   =  -2648544.4173  EKtot   =    667333.1250  EPtot      =  -3315877.5423
+ BOND   =     39292.5119  ANGLE   =     91504.8565  DIHED      =    120836.4923
+ 1-4 NB =     39745.5650  1-4 EEL =    215606.9033  VDWAALS    =    333833.5232
+ EELEC  =  -4156697.3945  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11086059.1009
+                                                    Density    =         1.0029
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    11000   TIME(PS) =    5165.003  TEMP(K) =   301.82  PRESS =     0.0
+ Etot   =  -2650225.5592  EKtot   =    666730.4375  EPtot      =  -3316955.9967
+ BOND   =     38663.3711  ANGLE   =     90964.0166  DIHED      =    121007.9813
+ 1-4 NB =     39845.4119  1-4 EEL =    215843.7328  VDWAALS    =    335521.8928
+ EELEC  =  -4158802.4031  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11086059.1009
+                                                    Density    =         1.0029
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    12000   TIME(PS) =    5169.003  TEMP(K) =   301.27  PRESS =     0.0
+ Etot   =  -2651666.1840  EKtot   =    665512.5000  EPtot      =  -3317178.6840
+ BOND   =     38989.1235  ANGLE   =     90956.8475  DIHED      =    120972.9614
+ 1-4 NB =     40073.1335  1-4 EEL =    215108.4317  VDWAALS    =    334824.9694
+ EELEC  =  -4158104.1509  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11086059.1009
+                                                    Density    =         1.0029
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    13000   TIME(PS) =    5173.003  TEMP(K) =   301.19  PRESS =     0.0
+ Etot   =  -2653010.0081  EKtot   =    665338.6250  EPtot      =  -3318348.6331
+ BOND   =     38733.7194  ANGLE   =     90413.1034  DIHED      =    120885.5967
+ 1-4 NB =     39880.2712  1-4 EEL =    215560.9693  VDWAALS    =    333456.1242
+ EELEC  =  -4157278.4173  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11086059.1009
+                                                    Density    =         1.0029
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    14000   TIME(PS) =    5177.003  TEMP(K) =   300.85  PRESS =     0.0
+ Etot   =  -2654094.7773  EKtot   =    664577.7500  EPtot      =  -3318672.5273
+ BOND   =     38605.4309  ANGLE   =     90295.4206  DIHED      =    120822.8627
+ 1-4 NB =     39954.1783  1-4 EEL =    215960.2064  VDWAALS    =    334569.5277
+ EELEC  =  -4158880.1538  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11086059.1009
+                                                    Density    =         1.0029
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    15000   TIME(PS) =    5181.003  TEMP(K) =   301.08  PRESS =     0.0
+ Etot   =  -2655087.6851  EKtot   =    665104.0000  EPtot      =  -3320191.6851
+ BOND   =     38784.0315  ANGLE   =     89781.0460  DIHED      =    120753.2814
+ 1-4 NB =     39874.9766  1-4 EEL =    215460.4494  VDWAALS    =    332925.2829
+ EELEC  =  -4157770.7529  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11086059.1009
+                                                    Density    =         1.0029
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    16000   TIME(PS) =    5185.003  TEMP(K) =   300.87  PRESS =     0.0
+ Etot   =  -2655873.8892  EKtot   =    664627.8125  EPtot      =  -3320501.7017
+ BOND   =     38378.4632  ANGLE   =     90055.9174  DIHED      =    120656.2076
+ 1-4 NB =     39776.0873  1-4 EEL =    215022.7603  VDWAALS    =    333880.2359
+ EELEC  =  -4158271.3734  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11086059.1009
+                                                    Density    =         1.0029
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    17000   TIME(PS) =    5189.003  TEMP(K) =   300.31  PRESS =     0.0
+ Etot   =  -2656416.3512  EKtot   =    663403.3750  EPtot      =  -3319819.7262
+ BOND   =     38590.9278  ANGLE   =     89574.5845  DIHED      =    120468.9196
+ 1-4 NB =     39844.0239  1-4 EEL =    215679.4102  VDWAALS    =    332651.8032
+ EELEC  =  -4156629.3953  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11087372.6611
+                                                    Density    =         1.0028
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    18000   TIME(PS) =    5193.003  TEMP(K) =   300.58  PRESS =     0.0
+ Etot   =  -2656989.3629  EKtot   =    664002.0000  EPtot      =  -3320991.3629
+ BOND   =     38249.4266  ANGLE   =     89595.1964  DIHED      =    120707.7932
+ 1-4 NB =     39898.9603  1-4 EEL =    215871.2891  VDWAALS    =    335142.7090
+ EELEC  =  -4160456.7374  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11086191.7845
+                                                    Density    =         1.0029
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    19000   TIME(PS) =    5197.003  TEMP(K) =   300.71  PRESS =     0.0
+ Etot   =  -2657613.4223  EKtot   =    664289.2500  EPtot      =  -3321902.6723
+ BOND   =     37945.6336  ANGLE   =     88968.5274  DIHED      =    120718.2122
+ 1-4 NB =     39970.9223  1-4 EEL =    215432.4913  VDWAALS    =    333411.2732
+ EELEC  =  -4158349.7322  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11086191.7845
+                                                    Density    =         1.0029
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    20000   TIME(PS) =    5201.003  TEMP(K) =   300.57  PRESS =     0.0
+ Etot   =  -2657951.4010  EKtot   =    663975.5625  EPtot      =  -3321926.9635
+ BOND   =     38402.4125  ANGLE   =     89274.8494  DIHED      =    120402.9211
+ 1-4 NB =     39988.5773  1-4 EEL =    215573.2388  VDWAALS    =    333951.0161
+ EELEC  =  -4159519.9786  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11085016.5682
+                                                    Density    =         1.0030
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    21000   TIME(PS) =    5205.003  TEMP(K) =   299.99  PRESS =     0.0
+ Etot   =  -2658312.1006  EKtot   =    662681.0625  EPtot      =  -3320993.1631
+ BOND   =     38326.1776  ANGLE   =     89634.6356  DIHED      =    120451.1289
+ 1-4 NB =     39831.7074  1-4 EEL =    215216.5191  VDWAALS    =    332812.9212
+ EELEC  =  -4157266.2529  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11084098.5786
+                                                    Density    =         1.0031
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    22000   TIME(PS) =    5209.003  TEMP(K) =   300.31  PRESS =     0.0
+ Etot   =  -2658732.5111  EKtot   =    663404.7500  EPtot      =  -3322137.2611
+ BOND   =     37804.8477  ANGLE   =     89240.8186  DIHED      =    120334.3302
+ 1-4 NB =     39896.9906  1-4 EEL =    215972.1931  VDWAALS    =    334753.9525
+ EELEC  =  -4160140.3938  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11083641.3719
+                                                    Density    =         1.0031
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    23000   TIME(PS) =    5213.003  TEMP(K) =   300.19  PRESS =     0.0
+ Etot   =  -2659039.7718  EKtot   =    663123.6875  EPtot      =  -3322163.4593
+ BOND   =     38155.9064  ANGLE   =     88682.2985  DIHED      =    120583.0922
+ 1-4 NB =     39747.4787  1-4 EEL =    215546.1008  VDWAALS    =    336581.0627
+ EELEC  =  -4161459.3985  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11084221.0568
+                                                    Density    =         1.0030
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    24000   TIME(PS) =    5217.003  TEMP(K) =   299.97  PRESS =     0.0
+ Etot   =  -2659238.6753  EKtot   =    662643.3125  EPtot      =  -3321881.9878
+ BOND   =     37828.9313  ANGLE   =     89141.4096  DIHED      =    120049.3795
+ 1-4 NB =     39845.9611  1-4 EEL =    215535.9519  VDWAALS    =    333660.0621
+ EELEC  =  -4157943.6834  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11083527.2841
+                                                    Density    =         1.0031
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    25000   TIME(PS) =    5221.003  TEMP(K) =   300.32  PRESS =     0.0
+ Etot   =  -2659345.9375  EKtot   =    663422.8750  EPtot      =  -3322768.8125
+ BOND   =     37834.0089  ANGLE   =     88833.4136  DIHED      =    120244.8304
+ 1-4 NB =     39833.7310  1-4 EEL =    215303.4942  VDWAALS    =    333770.6523
+ EELEC  =  -4158588.9429  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11082981.6685
+                                                    Density    =         1.0032
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    26000   TIME(PS) =    5225.003  TEMP(K) =   300.22  PRESS =     0.0
+ Etot   =  -2659576.3351  EKtot   =    663199.9375  EPtot      =  -3322776.2726
+ BOND   =     37730.6052  ANGLE   =     88694.6802  DIHED      =    119950.8831
+ 1-4 NB =     39917.0970  1-4 EEL =    215553.5893  VDWAALS    =    334492.0914
+ EELEC  =  -4159115.2188  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11082981.6685
+                                                    Density    =         1.0032
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    27000   TIME(PS) =    5229.003  TEMP(K) =   299.84  PRESS =     0.0
+ Etot   =  -2659545.3916  EKtot   =    662347.7500  EPtot      =  -3321893.1416
+ BOND   =     37765.5725  ANGLE   =     88389.8205  DIHED      =    120403.9437
+ 1-4 NB =     39807.1766  1-4 EEL =    215576.2286  VDWAALS    =    332681.2597
+ EELEC  =  -4156517.1432  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11086726.0794
+                                                    Density    =         1.0028
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    28000   TIME(PS) =    5233.003  TEMP(K) =   299.98  PRESS =     0.0
+ Etot   =  -2659650.6912  EKtot   =    662672.1250  EPtot      =  -3322322.8162
+ BOND   =     37804.4235  ANGLE   =     88618.0498  DIHED      =    120126.0001
+ 1-4 NB =     39901.5843  1-4 EEL =    214871.1145  VDWAALS    =    332832.0721
+ EELEC  =  -4156476.0605  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11085214.1790
+                                                    Density    =         1.0030
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    29000   TIME(PS) =    5237.003  TEMP(K) =   299.88  PRESS =     0.0
+ Etot   =  -2659641.0572  EKtot   =    662448.5625  EPtot      =  -3322089.6197
+ BOND   =     37894.2373  ANGLE   =     88516.6138  DIHED      =    120153.6451
+ 1-4 NB =     39809.7675  1-4 EEL =    215272.1522  VDWAALS    =    333929.2222
+ EELEC  =  -4157665.2577  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11085263.3067
+                                                    Density    =         1.0030
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    30000   TIME(PS) =    5241.003  TEMP(K) =   299.90  PRESS =     0.0
+ Etot   =  -2659711.0910  EKtot   =    662483.0000  EPtot      =  -3322194.0910
+ BOND   =     37804.8585  ANGLE   =     88299.0536  DIHED      =    120150.6298
+ 1-4 NB =     39823.9086  1-4 EEL =    215777.8776  VDWAALS    =    331774.6126
+ EELEC  =  -4155825.0318  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11084798.1127
+                                                    Density    =         1.0030
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    31000   TIME(PS) =    5245.003  TEMP(K) =   300.20  PRESS =     0.0
+ Etot   =  -2659767.3623  EKtot   =    663160.9375  EPtot      =  -3322928.2998
+ BOND   =     37564.2299  ANGLE   =     88400.3080  DIHED      =    120066.5684
+ 1-4 NB =     39771.7578  1-4 EEL =    215212.8899  VDWAALS    =    333374.1793
+ EELEC  =  -4157318.2331  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11085429.8958
+                                                    Density    =         1.0029
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    32000   TIME(PS) =    5249.003  TEMP(K) =   299.89  PRESS =     0.0
+ Etot   =  -2659679.1036  EKtot   =    662459.6250  EPtot      =  -3322138.7286
+ BOND   =     38109.1555  ANGLE   =     87866.9092  DIHED      =    120300.3217
+ 1-4 NB =     39762.4677  1-4 EEL =    215509.3356  VDWAALS    =    332779.2983
+ EELEC  =  -4156466.2166  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11084909.9567
+                                                    Density    =         1.0030
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    33000   TIME(PS) =    5253.003  TEMP(K) =   299.67  PRESS =     0.0
+ Etot   =  -2659751.4845  EKtot   =    661980.3750  EPtot      =  -3321731.8595
+ BOND   =     37325.9645  ANGLE   =     88339.6663  DIHED      =    120272.0942
+ 1-4 NB =     39710.0842  1-4 EEL =    215239.4208  VDWAALS    =    332995.2195
+ EELEC  =  -4155614.3089  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11084909.9567
+                                                    Density    =         1.0030
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    34000   TIME(PS) =    5257.003  TEMP(K) =   300.30  PRESS =     0.0
+ Etot   =  -2659797.9553  EKtot   =    663382.7500  EPtot      =  -3323180.7053
+ BOND   =     37342.3140  ANGLE   =     88168.6839  DIHED      =    119939.2287
+ 1-4 NB =     39767.1257  1-4 EEL =    215667.8798  VDWAALS    =    333936.2631
+ EELEC  =  -4158002.2005  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11084360.1430
+                                                    Density    =         1.0030
+ ------------------------------------------------------------------------------
+
+| MC Barostat: Decreasing size of volume moves
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    35000   TIME(PS) =    5261.003  TEMP(K) =   300.03  PRESS =     0.0
+ Etot   =  -2659795.8610  EKtot   =    662783.6250  EPtot      =  -3322579.4860
+ BOND   =     37810.9868  ANGLE   =     87952.9668  DIHED      =    120062.2772
+ 1-4 NB =     39645.1187  1-4 EEL =    215288.3656  VDWAALS    =    332978.9578
+ EELEC  =  -4156318.1589  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11083721.2215
+                                                    Density    =         1.0031
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    36000   TIME(PS) =    5265.003  TEMP(K) =   300.07  PRESS =     0.0
+ Etot   =  -2659761.3286  EKtot   =    662871.8125  EPtot      =  -3322633.1411
+ BOND   =     37749.6858  ANGLE   =     88072.2819  DIHED      =    119841.3300
+ 1-4 NB =     39614.8839  1-4 EEL =    215584.0714  VDWAALS    =    332571.3922
+ EELEC  =  -4156066.7864  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11086449.1522
+                                                    Density    =         1.0028
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    37000   TIME(PS) =    5269.003  TEMP(K) =   299.76  PRESS =     0.0
+ Etot   =  -2659626.6496  EKtot   =    662182.0625  EPtot      =  -3321808.7121
+ BOND   =     37676.8936  ANGLE   =     87806.1174  DIHED      =    120045.9383
+ 1-4 NB =     39662.2501  1-4 EEL =    215519.5355  VDWAALS    =    333562.7105
+ EELEC  =  -4156082.1575  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11086612.6899
+                                                    Density    =         1.0028
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    38000   TIME(PS) =    5273.003  TEMP(K) =   299.97  PRESS =     0.0
+ Etot   =  -2659688.8392  EKtot   =    662643.4375  EPtot      =  -3322332.2767
+ BOND   =     37584.5832  ANGLE   =     87526.0272  DIHED      =    119978.4494
+ 1-4 NB =     39875.4447  1-4 EEL =    215543.5677  VDWAALS    =    332188.9487
+ EELEC  =  -4155029.2976  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11085937.7883
+                                                    Density    =         1.0029
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    39000   TIME(PS) =    5277.003  TEMP(K) =   300.25  PRESS =     0.0
+ Etot   =  -2659570.7768  EKtot   =    663263.9375  EPtot      =  -3322834.7143
+ BOND   =     37696.9634  ANGLE   =     88252.8546  DIHED      =    120029.4229
+ 1-4 NB =     39792.1497  1-4 EEL =    215803.2237  VDWAALS    =    332907.6729
+ EELEC  =  -4157317.0015  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11084309.5261
+                                                    Density    =         1.0030
+ ------------------------------------------------------------------------------
+
+check COM velocity, temp:        0.000000     0.00(Removed)
+
+ NSTEP =    40000   TIME(PS) =    5281.003  TEMP(K) =   299.94  PRESS =     0.0
+ Etot   =  -2659606.2695  EKtot   =    662583.2500  EPtot      =  -3322189.5195
+ BOND   =     37367.6709  ANGLE   =     88093.6750  DIHED      =    119926.1526
+ 1-4 NB =     39742.0098  1-4 EEL =    215267.0215  VDWAALS    =    331355.9966
+ EELEC  =  -4153942.0459  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11084070.8314
+                                                    Density    =         1.0031
+ ------------------------------------------------------------------------------
+
+
+      A V E R A G E S   O V E R      40 S T E P S
+
+
+ NSTEP =    40000   TIME(PS) =    5281.003  TEMP(K) =   301.63  PRESS =     0.0
+ Etot   =  -2651666.2658  EKtot   =    666301.4578  EPtot      =  -3317967.7236
+ BOND   =     38795.1331  ANGLE   =     90404.2160  DIHED      =    120714.7221
+ 1-4 NB =     39907.4078  1-4 EEL =    215470.1591  VDWAALS    =    333902.4655
+ EELEC  =  -4157161.8272  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =  11084838.7764
+                                                    Density    =         1.0030
+ ------------------------------------------------------------------------------
+
+
+      R M S  F L U C T U A T I O N S
+
+
+ NSTEP =    40000   TIME(PS) =    5281.003  TEMP(K) =     2.68  PRESS =     0.0
+ Etot   =     12844.7571  EKtot   =      5920.7776  EPtot      =      6962.2258
+ BOND   =      1684.3289  ANGLE   =      3122.5007  DIHED      =       801.1246
+ 1-4 NB =       189.3768  1-4 EEL =       267.0410  VDWAALS    =      1276.9999
+ EELEC  =      1827.9469  EHBOND  =         0.0000  RESTRAINT  =         0.0000
+ EKCMT  =         0.0000  VIRIAL  =         0.0000  VOLUME     =      1313.4625
+                                                    Density    =         0.0001
+ ------------------------------------------------------------------------------
+
+| MC Barostat:        400 volume changes attempted.
+| MC Barostat:         47 changes successful ( 11.75%)
+ ------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+   5.  TIMINGS
+--------------------------------------------------------------------------------
+
+|  NonSetup CPU Time in Major Routines:
+|
+|     Routine           Sec        %
+|     ------------------------------
+|     Nonbond          15.54    4.81
+|     Bond              0.00    0.00
+|     Angle             0.00    0.00
+|     Dihedral          0.00    0.00
+|     Shake             0.18    0.06
+|     RunMD           301.51   93.26
+|     Other             6.05    1.87
+|     ------------------------------
+|     Total           323.29
+
+|  PME Nonbond Pairlist CPU Time:
+|
+|     Routine              Sec        %
+|     ---------------------------------
+|     Set Up Cit           0.00    0.00
+|     Build List           0.00    0.00
+|     ---------------------------------
+|     Total                0.00    0.00
+
+|  PME Direct Force CPU Time:
+|
+|     Routine              Sec        %
+|     ---------------------------------
+|     NonBonded Calc       0.00    0.00
+|     Exclude Masked       0.00    0.00
+|     Other                0.07    0.02
+|     ---------------------------------
+|     Total                0.07    0.02
+
+|  PME Reciprocal Force CPU Time:
+|
+|     Routine              Sec        %
+|     ---------------------------------
+|     1D bspline           0.00    0.00
+|     Grid Charges         0.00    0.00
+|     Scalar Sum           0.00    0.00
+|     Gradient Sum         0.00    0.00
+|     FFT                  0.00    0.00
+|     ---------------------------------
+|     Total                0.00    0.00
+
+|  Final Performance Info:
+|     -----------------------------------------------------
+|     Average timings for last    7000 steps:
+|     Elapsed(s) =      56.72 Per Step(ms) =       8.10
+|         ns/day =      42.65   seconds/ns =    2025.87
+|
+|     Average timings for all steps:
+|     Elapsed(s) =     324.34 Per Step(ms) =       8.11
+|         ns/day =      42.62   seconds/ns =    2027.15
+|     -----------------------------------------------------
+
+|  Setup CPU time:            5.39 seconds
+|  NonSetup CPU time:       323.29 seconds
+|  Total CPU time:          328.69 seconds     0.09 hours
+
+|  Setup wall time:           6    seconds
+|  NonSetup wall time:      324    seconds
+|  Total wall time:         330    seconds     0.09 hours
