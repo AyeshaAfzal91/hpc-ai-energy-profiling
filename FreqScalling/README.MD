@@ -1,1 +1,0 @@
-Frequency scaling experiments
