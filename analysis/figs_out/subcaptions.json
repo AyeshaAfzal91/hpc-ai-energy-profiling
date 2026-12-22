@@ -1,0 +1,19 @@
+{
+ "fig1": {
+  "a": "GROMACS stmv, H100",
+  "b": "energy overhead distribution",
+  "c": "out-of-sample prediction"
+ },
+ "fig3": {
+  "a": "curvature vs. activity",
+  "b": "memory parameter"
+ },
+ "fig6": {
+  "a": "best cap vs. best clock",
+  "b": "gray: $f^*_E$; color: $W(f^*_E)$"
+ },
+ "fig7": {
+  "a": "H200: two regimes",
+  "b": "LLM decode, 16K (dotted: 4K)"
+ }
+}

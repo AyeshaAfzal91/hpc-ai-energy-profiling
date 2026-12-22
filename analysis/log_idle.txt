@@ -1,0 +1,10 @@
+stationary: 0 0
+convex: True True
+brute force: n=400, max deviation 0.005 MHz
+           n   n_lo   n_hi  ...  rho_star  Pi_med  shift_vs_fcb_gap_eq_compute
+A100  1204.0  623.0  123.0  ...    3.0110  0.1340                      -0.0215
+A40    802.0  170.0  589.0  ...    4.1447  0.1760                      -0.0206
+H100   578.0  269.0  292.0  ...    2.5172  0.3946                      -0.0702
+H200   586.0  233.0  315.0  ...    3.4669  0.5160                      -0.0670
+
+[4 rows x 11 columns]

@@ -1,0 +1,100 @@
+{
+ "A40": {
+  "fstar_med": 1170.0,
+  "sigma_med": 0.9075072106928274,
+  "sigma_iqr": [
+   0.8360863351022169,
+   1.1551519332840445
+  ],
+  "W0_med": 68.37660845138362,
+  "V_opt_over_Vmin_powerfit": 1.004859242746657,
+  "leak_floor_V3_powerfit": 13.314323594526243,
+  "V_opt_over_Vmin_voltage": 1.0071717157884792,
+  "Vmax_over_Vmin": 1.459044895610853,
+  "leak_floor_V3_voltage": 9.010813297109296,
+  "idle_floor": 52.135,
+  "idle_fmax": 84.7775,
+  "W0_minus_idle_floor": 16.24160845138362,
+  "idle_rise_floor_to_fmax": 32.642500000000005
+ },
+ "A100": {
+  "fstar_med": 1020.0,
+  "sigma_med": 0.8827359228052294,
+  "sigma_iqr": [
+   0.7281227704166594,
+   1.2763921719010125
+  ],
+  "W0_med": 61.344018226532896,
+  "V_opt_over_Vmin_powerfit": 1.0088722847850642,
+  "leak_floor_V3_powerfit": 8.308698302028072,
+  "V_opt_over_Vmin_voltage": 1.0071249580619372,
+  "Vmax_over_Vmin": 1.286530874818248,
+  "leak_floor_V3_voltage": 10.35533293336881,
+  "idle_floor": 57.394999999999996,
+  "idle_fmax": 82.935,
+  "W0_minus_idle_floor": 3.9490182265328997,
+  "idle_rise_floor_to_fmax": 25.540000000000006
+ },
+ "H100": {
+  "fstar_med": 1095.0,
+  "sigma_med": 1.0155160215898866,
+  "sigma_iqr": [
+   0.8053009090100469,
+   1.6196321533044815
+  ],
+  "W0_med": 72.91353564045968,
+  "V_opt_over_Vmin_powerfit": 1.0388605044413481,
+  "leak_floor_V3_powerfit": 36.01169885747069,
+  "V_opt_over_Vmin_voltage": 1.031273166990383,
+  "Vmax_over_Vmin": 1.424242424242424,
+  "leak_floor_V3_voltage": 44.91582294514196,
+  "idle_floor": 71.14500000000001,
+  "idle_fmax": 131.905,
+  "W0_minus_idle_floor": 1.7685356404596746,
+  "idle_rise_floor_to_fmax": 60.75999999999999
+ },
+ "H200": {
+  "fstar_med": 1095.0,
+  "sigma_med": 1.1027683713838892,
+  "sigma_iqr": [
+   0.877895689532098,
+   1.500786625160995
+  ],
+  "W0_med": 88.14008639620405,
+  "V_opt_over_Vmin_powerfit": 1.017245542455535,
+  "leak_floor_V3_powerfit": 28.10164417673212,
+  "V_opt_over_Vmin_voltage": 1.0200701429163421,
+  "Vmax_over_Vmin": 1.3909774436090225,
+  "leak_floor_V3_voltage": 24.112955225641702,
+  "idle_floor": 80.5375,
+  "idle_fmax": 128.7975,
+  "W0_minus_idle_floor": 7.60258639620406,
+  "idle_rise_floor_to_fmax": 48.26000000000002
+ },
+ "MI300X": {
+  "fstar_med": 1200.0,
+  "sigma_med": 1.1679251488112934,
+  "sigma_iqr": [
+   1.0520940352179262,
+   1.6345092289810754
+  ],
+  "W0_med": 207.42464456887552,
+  "V_opt_over_Vmin_powerfit": 1.000253681600228,
+  "leak_floor_V3_powerfit": 448.4355893940278
+ },
+ "summary": {
+  "V_opt_excess_range": [
+   0.004859242746656944,
+   0.03886050444134814
+  ],
+  "Vmax_excess_range": [
+   0.286530874818248,
+   0.45904489561085304
+  ],
+  "sigma_med_range": [
+   0.8827359228052294,
+   1.1679251488112934
+  ],
+  "L4_triad_minus_pi_W0": 27.89936818929318
+ }
+}
