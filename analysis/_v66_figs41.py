@@ -1,9 +1,9 @@
 """v41 figure updates: legends inside the axes, H200 (AMBER STMV_NPT) in the held-out energy figure,
 panels resized for merged figures. Data and fits as in figs.py."""
 import os
-src=open('/home/claude/work/v66/analysis/_v66_figs.py').read(); exec(src.split('# ---------- Fig 1')[0])
+src=open('./_v66_figs.py').read(); exec(src.split('# ---------- Fig 1')[0])
 from matplotlib.lines import Line2D
-Oj=json.load(open('/home/claude/work/v66/analysis/numbers.json'))
+Oj=json.load(open('./numbers.json'))
 def save(fig,name): fig.savefig(OUT+name+'.pdf'); fig.savefig('/tmp/'+name+'.png',dpi=250); plt.close(fig)
 # ---- curvature vs activity (merged figure, panel a)
 fig,a=plt.subplots(figsize=(2.3,1.8))
@@ -38,7 +38,7 @@ a.legend(handles=h+a.get_legend_handles_labels()[0],frameon=False,ncol=4,loc='up
 a.set_xlim(0.4,1.8); a.set_ylim(0.97,2.1); a.set_yticks([1.0,1.2,1.4,1.6]); a.set_xlabel('$f/f^*_E$ (measured optimum)'); a.set_ylabel('$E/E^*$')
 save(fig,'fig5')
 # ---- best cap: predicted vs measured penalty (Hopper, caps from 200 W)
-P=pd.read_csv('/home/claude/work/v66/analysis/caps_hopper_200_all.csv'); u=P[~P.reach].copy(); u['dp']=100*(u.pred-1); u['dm']=100*(u.meas-1)
+P=pd.read_csv('./caps_hopper_200_all.csv'); u=P[~P.reach].copy(); u['dp']=100*(u.pred-1); u['dm']=100*(u.meas-1)
 fig,a=plt.subplots(figsize=(1.85,1.75)); lim=[-4,28]; a.plot(lim,lim,color=GRAY,lw=0.7,ls='--',zorder=1)
 for (g,c),s in u.groupby(['gpu','code']):
     a.scatter(s.dp,s.dm,color=COL[g],marker='o' if c=='AMBER' else 's',s=12,edgecolor='white',linewidth=0.4,label=f'{g} {c}',zorder=3)

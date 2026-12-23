@@ -1,6 +1,6 @@
 import sys as _s, os as _o; _s.path.insert(0,_o.path.dirname(_o.path.abspath(__file__)))
 from subcap import bottom_subcaptions, save_panels
-import sys, json; sys.path.insert(0,'/home/claude/analysis_u')
+import sys, json; sys.path.insert(0,'.')
 from core import *
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 plt.rcParams.update({'font.family':'serif','font.serif':['Liberation Serif','TeX Gyre Termes'],'mathtext.fontset':'stix','font.size':8,'axes.labelsize':8,
@@ -9,13 +9,13 @@ plt.rcParams.update({'font.family':'serif','font.serif':['Liberation Serif','TeX
  'pdf.fonttype':42,'savefig.bbox':'tight','savefig.pad_inches':0.02,'axes.edgecolor':'#666666','text.color':'#191919','axes.labelcolor':'#191919'})
 G=['A40','A100','H100','H200','B300','MI300X']; COL=dict(zip(G,['#257de0','#f47230','#00b894','#f2a600','#6a4ce2','#b5179e'])); MK=dict(zip(G,['o','s','^','D','P','v']))
 GRAY='#666666'; INK='#191919'
-OUT='/home/claude/analysis_u/figs_out/'
-d=load(); fr=d[d['mode']=='frequency']; R=pd.read_csv('/home/claude/analysis_u/results.csv'); C=pd.read_csv('/home/claude/analysis_u/caps.csv')
-pr=pd.read_csv('/home/claude/analysis_u/prior.csv'); pr=pr[pr['var']=='ms3W0lo']
+OUT='./figs_out/'
+d=load(); fr=d[d['mode']=='frequency']; R=pd.read_csv('./results.csv'); C=pd.read_csv('./caps.csv')
+pr=pd.read_csv('./prior.csv'); pr=pr[pr['var']=='ms3W0lo']
 S={k:clean(s) for k,s in fr.groupby(['code','gpu','bench'])}
 M=R[R.code!='FIRESTARTER']
 REP={g:('AMBER',g,'STMV_NPT') for g in ['A40','A100','H100','H200']}; REP['B300']=('GROMACS','B300','PI_large_test'); REP['MI300X']=('GROMACS','MI300X','stmv_pme_nvt')
-CIs=pd.read_csv('/home/claude/analysis_u/ci_sweeps.csv')[['code','gpu','bench','fho_lo','fho_hi']]
+CIs=pd.read_csv('./ci_sweeps.csv')[['code','gpu','bench','fho_lo','fho_hi']]
 # ---------- Fig 1
 fig,ax=plt.subplots(1,3,figsize=(7.16,2.05),gridspec_kw=dict(wspace=0.38))
 key=('GROMACS','H100','stmv_pme_nvt'); k,rm=S[key]; row=R[(R.code==key[0])&(R.gpu==key[1])&(R.bench==key[2])].iloc[0]
@@ -61,7 +61,7 @@ a.legend(frameon=False,loc='upper left',fontsize=6.5,handlelength=1.4,borderaxes
 bottom_subcaptions(fig); fig.savefig(OUT+'fig2.pdf'); fig.savefig('/tmp/fig2_chk.png',dpi=250); plt.close(fig)
 # ---------- Fig 3: curvature + Lambda
 fig,ax=plt.subplots(1,2,figsize=(3.5,1.75),gridspec_kw=dict(wspace=0.45))
-a=ax[0]; Oj=json.load(open('/home/claude/analysis_u/numbers.json'))
+a=ax[0]; Oj=json.load(open('./numbers.json'))
 for g in G:
     s=M[M.gpu==g]
     if len(s)<3: continue

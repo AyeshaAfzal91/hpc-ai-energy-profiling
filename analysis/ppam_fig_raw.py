@@ -1,10 +1,10 @@
 import sys as _s, os as _o; _s.path.insert(0,_o.path.dirname(_o.path.abspath(__file__)))
 from subcap import bottom_subcaptions, save_panels
-import sys; sys.path.insert(0,'/home/claude/analysis_u')
+import sys; sys.path.insert(0,'.')
 import numpy as np, pandas as pd, json
-exec(open('/home/claude/analysis_u/figs.py').read().split('OUT=')[0])  # styles
+exec(open('./figs.py').read().split('OUT=')[0])  # styles
 from ppam_data_raw import *
-R=pd.read_csv('/home/claude/analysis_u/results.csv'); O=json.load(open('/home/claude/analysis_u/numbers.json'))
+R=pd.read_csv('./results.csv'); O=json.load(open('./numbers.json'))
 md=R[(R.code!='FIRESTARTER')&(R.gpu=='H200')]
 ft=O['gpu']['H200']['ft_med']; feq5=O['gpu']['H200']['feq5_med']
 # model colors are not the GPU colors; GQA-ctrl is a gray control
@@ -35,6 +35,6 @@ a.axhline(0,color=GRAY,lw=0.6)
 a.set_xscale('log',base=2); a.set_xticks(BS); a.set_xticklabels([str(b) for b in BS]); a.set_xlabel('batch size'); a.set_ylabel('clock saving over best cap [%]')
 a.set_ylim(-5,50); a.set_title('(b) LLM decode, 16K (dotted: 4K)',fontsize=7.5)
 a.legend(frameon=False,fontsize=6,loc='upper center',ncol=3,handlelength=1.4,columnspacing=0.5,borderaxespad=0.15,labelspacing=0.2)
-save_panels(fig, '/home/claude/analysis_u/figs_out/fig7'); plt.close(fig)
+save_panels(fig, './figs_out/fig7'); plt.close(fig)
 vals=[v for L in OPT for A in ARCH for v in OPT[L][A]]
 print('n',len(vals),'<=780',sum(v<=780 for v in vals),'1185',sum(v==1185 for v in vals),'>1185',sum(v>1185 for v in vals),'ft',ft,'eq5',feq5,'MD',md.fstar.min(),md.fstar.max())

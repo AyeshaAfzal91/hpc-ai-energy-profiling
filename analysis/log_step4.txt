@@ -1,4 +1,4 @@
-/home/claude/rerun/new/step4.py:44: RuntimeWarning: divide by zero encountered in scalar divide
+./step4.py:44: RuntimeWarning: divide by zero encountered in scalar divide
   cv[g]=dict(cvf=float(cvf),cvw=float(cvw),ratio=float(cvw/cvf),Wmin=float(s.Wstar.min()),Wmax=float(s.Wstar.max()),fmin=float(s.fstar.min()),fmax=float(s.fstar.max()))
 cap skip GROMACS A100 FL_md1_berendsen 3
 caps_n 76

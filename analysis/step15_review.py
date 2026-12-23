@@ -49,7 +49,7 @@ JA = X.merge(R[['code', 'gpu', 'bench', 'reg_model']], on=['code', 'gpu', 'bench
 O['segment']['n_insample'] = int(len(JA)); O['segment']['hinge_insample_same'] = summ(JA.reg_model)
 
 # ---------------- (2) utilization filter
-ROOT = '/home/claude/dataset/Freq-sweep'
+ROOT = os.path.join(sys.argv[1] if len(sys.argv) > 1 else 'dataset', 'Freq-sweep')
 KN = ['FactorIX_NVE', 'FactorIX_NPT', 'JAC_NVE', 'JAC_NPT', 'Cellulose_NVE', 'Cellulose_NPT', 'STMV_NVE', 'STMV_NPT', 'nucleosome',
       'TRPCage', 'myoglobin', '2md_start0', 'FL_md1_berendsen', 'PI_large_test', 'eag1', 'rnanvt', 'stmv_pme_nvt']
 def read_log(path):

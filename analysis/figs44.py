@@ -1,8 +1,8 @@
 """v44 figures: Fig 3a with H200, flatness figure (replaces Table VIII + Fig 5), per-GPU summary panels
 (replace Table IX), wide held-out examples, cap panel with group means. Data and fits as in figs.py."""
-src=open('/home/claude/analysis_u/figs.py').read(); exec(src.split('# ---------- Fig 1')[0])
+src=open('./figs.py').read(); exec(src.split('# ---------- Fig 1')[0])
 from matplotlib.lines import Line2D
-Oj=json.load(open('/home/claude/analysis_u/numbers.json'))
+Oj=json.load(open('./numbers.json'))
 def save(fig,name): fig.savefig(OUT+name+'.pdf'); fig.savefig('/tmp/'+name+'.png',dpi=250); plt.close(fig)
 def P_(r): return dict(W0=r.W0,b1=r.b1,a2=r.a2,ft=r.ft)
 def Q_(r): return dict(c=r.c,m=r.m)

@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/claude/analysis_u')
+import sys; sys.path.insert(0,'.')
 import numpy as np, pandas as pd, json
 exec(open('./figs.py').read().split('OUT=')[0])  # styles
 from ppam_data_raw import *

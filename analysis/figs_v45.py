@@ -123,11 +123,4 @@ ax.legend(handles=[Line2D([], [], color=COL[g], marker=MK[g], ms=2.6, lw=0, labe
           loc='upper left', fontsize=6, handlelength=1.2, borderaxespad=0.0, labelspacing=0.15, frameon=False)
 fig.savefig(f'{OUT}/fig_volt_pred.pdf'); FIGS.append((fig, 'fig_volt_pred', 1.85))
 
-# optional render check with the plugin's figure helpers (no effect when they are absent)
-try:
-    exec(open(os.environ['CS_PLUGINS']+'/claude-science/skills/sci-core-figure-style/kernel.py', 'rb').read())
-    for fig, name, w in FIGS:
-        fig.savefig(f'{OUT}/{name}_chk.png', dpi=300); print(name, check_figure(fig, f'{OUT}/{name}_chk.png', final_width_in=w, min_pt=6, pictures=False))
-except Exception as e:
-    print('render check skipped:', type(e).__name__)
 for fig, name, w in FIGS: plt.close(fig)

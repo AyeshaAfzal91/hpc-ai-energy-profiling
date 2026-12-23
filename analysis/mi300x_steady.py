@@ -16,7 +16,7 @@ Usage: python mi300x_steady.py <dataset-root>
 import os, re, sys, glob
 import numpy as np, pandas as pd
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-ROOT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/dataset'
+ROOT = sys.argv[1] if len(sys.argv) > 1 else 'dataset'
 STEP_LIMITED = ['2md_start0', 'FL_md1_berendsen', 'PI_large_test', 'rnanvt']
 TH = 0.5
 

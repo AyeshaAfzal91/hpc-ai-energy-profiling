@@ -8,7 +8,7 @@
   c /= stddev[:, None]
 /usr/local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
   c /= stddev[None, :]
-/home/claude/rerun/new/step3.py:99: SmallSampleWarning: One or more sample arguments is too small; all returned values will be NaN. See documentation for sample size requirements.
+./step3.py:99: SmallSampleWarning: One or more sample arguments is too small; all returned values will be NaN. See documentation for sample size requirements.
   lr=stats.linregress(s.b1,s.a2); n=len(s)
 {
 "n_clock_sweeps": 79,

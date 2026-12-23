@@ -12,7 +12,7 @@
  (6) Power-cap workload counts (76 = 72 MD + 4 FIRESTARTER).
 Usage: python review_v64.py <dataset-root>   -> numbers_v64.json"""
 import os, sys, re, glob, json, numpy as np, pandas as pd
-ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else '/home/claude/dataset'
+ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else 'dataset'
 os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, '.')
 from core import load, clean, energy_curve, regret
 from scipy.optimize import brentq
