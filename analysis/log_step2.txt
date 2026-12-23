@@ -1,6 +1,0 @@
-prior ms3W0hi 75 valid 75 reg mean 61.2 med 42.3 max 205.1 err 600 below 1 diff 596
-prior ms3W0lo 75 valid 75 reg mean 43.6 med 39.6 max 120.3 err 559 below 1 diff 471
-prior ms3neg 4 valid 0 reg mean nan med nan max nan err nan below 0 diff nan
-prior ms6W0hi 76 valid 76 reg mean 61.0 med 42.4 max 205.1 err 596 below 1 diff 604
-prior ms6W0lo 76 valid 76 reg mean 43.8 med 39.4 max 126.8 err 556 below 1 diff 468
-prior ms6neg 3 valid 0 reg mean nan med nan max nan err nan below 0 diff nan

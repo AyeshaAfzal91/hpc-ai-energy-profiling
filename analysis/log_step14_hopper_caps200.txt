@@ -1,2 +1,0 @@
-mean penalty caps>=350: 25.1 %, caps from 200 W: 6.2 %
-unreachable n=25 r=0.93 CI [0.84 0.97] slope/intercept [ 0.95 -0.52]
